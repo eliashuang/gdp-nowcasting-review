@@ -1,0 +1,10 @@
+fact,value
+quarters,152
+raw monthly series,127
+monthly series kept,126
+monthly predictors,378
+quarterly predictors (without lagged GDP growth),234
+share of pairs |r| > 0.5,0.0249112318077835
+share of pairs |r| > 0.8,0.00853297405021543
+median |r|,0.082514495165234
+target sd,2.52035150733067

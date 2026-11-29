@@ -1,0 +1,6 @@
+check,value
+"refit vs 04 nowcasts, max abs difference: Elastic net",4.88e-15
+"refit vs 04 nowcasts, max abs difference: Random forest",4.88e-15
+Shapley: max |sum of group values - (nowcast - base)|,1.78e-15
+Shapley: max |nowcast from coalitions - refit nowcast|,0
+"Shapley: elastic net 2008 Q4, max |coalitions - closed form|",3.33e-16

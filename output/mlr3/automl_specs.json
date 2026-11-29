@@ -1,0 +1,90 @@
+{
+  "pre2000": {
+    "GLM": {
+      "model_id": "GLM_1_AutoML_1_20261129_04958",
+      "inner_cv_rmse": 2.08694234,
+      "alpha": 0,
+      "lambda": 7.38209921,
+      "standardize": true
+    },
+    "GBM": {
+      "model_id": "GBM_grid_1_AutoML_1_20261129_04958_model_1",
+      "inner_cv_rmse": 2.10371147,
+      "ntrees": 30,
+      "max_depth": 13,
+      "learn_rate": 0.1,
+      "sample_rate": 0.6,
+      "col_sample_rate": 0.7,
+      "col_sample_rate_per_tree": 1,
+      "min_rows": 15,
+      "min_split_improvement": 0.0001
+    },
+    "XGBoost": {
+      "model_id": "XGBoost_grid_1_AutoML_1_20261129_04958_model_1",
+      "inner_cv_rmse": 2.14328042,
+      "ntrees": 67,
+      "max_depth": 9,
+      "learn_rate": 0.3,
+      "sample_rate": 0.6,
+      "col_sample_rate": 0.8,
+      "col_sample_rate_per_tree": 0.7,
+      "min_rows": 10,
+      "reg_lambda": 100,
+      "reg_alpha": 0.5,
+      "booster": "gbtree"
+    },
+    "DRF": {
+      "model_id": "DRF_1_AutoML_1_20261129_04958",
+      "inner_cv_rmse": 2.28621535,
+      "ntrees": 34,
+      "max_depth": 20,
+      "mtries": -1,
+      "min_rows": 1,
+      "sample_rate": 0.632
+    }
+  },
+  "full": {
+    "GLM": {
+      "model_id": "GLM_1_AutoML_2_20261129_05031",
+      "inner_cv_rmse": 1.92115072,
+      "alpha": 0,
+      "lambda": 6.63350164,
+      "standardize": true
+    },
+    "GBM": {
+      "model_id": "GBM_5_AutoML_2_20261129_05031",
+      "inner_cv_rmse": 2.07662587,
+      "ntrees": 37,
+      "max_depth": 6,
+      "learn_rate": 0.1,
+      "sample_rate": 0.8,
+      "col_sample_rate": 0.8,
+      "col_sample_rate_per_tree": 0.8,
+      "min_rows": 1,
+      "min_split_improvement": 1e-05
+    },
+    "XGBoost": {
+      "model_id": "XGBoost_grid_1_AutoML_2_20261129_05031_model_3",
+      "inner_cv_rmse": 1.97115097,
+      "ntrees": 31,
+      "max_depth": 12,
+      "learn_rate": 0.3,
+      "sample_rate": 0.8,
+      "col_sample_rate": 0.6,
+      "col_sample_rate_per_tree": 0.8,
+      "min_rows": 3,
+      "reg_lambda": 0.001,
+      "reg_alpha": 0.5,
+      "booster": "gbtree"
+    },
+    "DRF": {
+      "model_id": "DRF_1_AutoML_2_20261129_05031",
+      "inner_cv_rmse": 2.08949656,
+      "ntrees": 35,
+      "max_depth": 20,
+      "mtries": -1,
+      "min_rows": 1,
+      "sample_rate": 0.632
+    }
+  }
+}

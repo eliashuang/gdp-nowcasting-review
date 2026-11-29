@@ -1,0 +1,132 @@
+# GDP nowcasting: H2O AutoML in a time-ordered nested resampling ---------------
+#
+# Design (Pargent et al. 2023, lecture 6: nested resampling)
+#   Outer loop  expanding window, refit once per year: train on every quarter
+#               before year Y, nowcast the four quarters of Y (Y = 2000..2019,
+#               20 outer folds, 80 nowcasts). Test data are never seen during
+#               training, tuning or model selection.
+#   Inner loop  AutoML's own cross-validation on the training window only,
+#               with 5 contiguous (blocked, unshuffled) folds via fold_column.
+#               AutoML trains/tunes its models and ranks them on this inner
+#               CV; the leader is then used for the outer test quarters.
+#   Baselines   Mean, AR(1), ridge, LASSO, random forest refit on the same
+#               outer folds; ridge/LASSO lambda tuned with the same blocked
+#               inner folds (cv.glmnet foldid).
+#
+# Reads   data/raw/FRED-QD-2020-02.csv (via 01_features_quarterly.R); settings from 00_config.R
+# Writes  output/automl_quarterly/
+#           predictions.csv       every outer-fold nowcast, one column per model
+#           folds.csv             per test year: training size, AutoML leader and its
+#                                 inner-CV RMSE, LASSO's number of predictors, minutes
+#           summary.csv           outer-loop RMSE, MAE, RMSE 2008-09 / other years,
+#                                 DM t vs AR(1) and vs LASSO, per model
+#           leaderboard_full.csv  AutoML on the full sample (the model you would deploy)
+#           varimp_full.csv       variable importance of its best single model
+# Run     Rscript R/03_automl_quarterly.R   (~10 min on 4 H2O threads)
+#         Resumable: test years already in folds.csv are skipped. Delete
+#         output/automl_quarterly/ (or run_all.R --fresh) for a clean run.
+
+suppressPackageStartupMessages({
+  library(h2o); library(glmnet); library(data.table)
+})
+source(here::here("R", "00_config.R"))    # settings (seed, AutoML budget, benchmarks)
+source(here::here("R", "00_helpers.R"))   # shared functions
+source(here::here("R", "01_features_quarterly.R"))
+
+out_dir <- here::here("output", "automl_quarterly")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+test_years <- 2000:2019
+
+df   <- nowcast_features()
+year <- as.integer(substr(df$quarter, 1, 4))
+xs   <- setdiff(names(df), c("quarter", "y"))
+
+h2o_start()
+
+pred_file <- file.path(out_dir, "predictions.csv")
+fold_file <- file.path(out_dir, "folds.csv")
+done <- resume_folds(pred_file, fold_file)   # finished test years are skipped
+
+for (Y in setdiff(test_years, done)) {
+  t0  <- Sys.time()
+  itr <- which(year < Y); ite <- which(year == Y)
+  tr  <- df[itr, ]; te <- df[ite, ]
+  fid <- blocked_folds(nrow(tr), inner_k)
+
+  # --- baselines ---
+  p_mean <- rep(mean(tr$y), length(ite))
+  ar     <- lm(y ~ GDP_growth_L1, data = tr)
+  p_ar   <- predict(ar, te)
+  Xtr <- as.matrix(tr[xs]); Xte <- as.matrix(te[xs])
+  set.seed(seed)
+  ridge  <- cv.glmnet(Xtr, tr$y, alpha = 0, foldid = fid)
+  lasso  <- cv.glmnet(Xtr, tr$y, alpha = 1, foldid = fid)
+  rf     <- fit_rf(tr[xs], tr$y)
+
+  # --- AutoML (inner loop = blocked CV on the training window) ---
+  h2o.removeAll()
+  trh <- as.h2o(cbind(tr[c("y", xs)], fold = fid - 1L))
+  teh <- as.h2o(te[xs])
+  aml <- h2o.automl(x = xs, y = "y", training_frame = trh, fold_column = "fold",
+                    max_models = max_models, exclude_algos = exclude_algos,
+                    sort_metric = "RMSE", seed = seed,
+                    project_name = paste0("nowcast_", Y))
+  lb     <- as.data.frame(aml@leaderboard)
+  leader <- aml@leader
+  p_aml  <- as.vector(h2o.predict(leader, teh)$predict)
+  # best single (non-ensemble) model, as a transparency check
+  single_id <- lb$model_id[!grepl("^StackedEnsemble", lb$model_id)][1]
+  p_single  <- as.vector(h2o.predict(h2o.getModel(single_id), teh)$predict)
+
+  fwrite(data.table(
+    quarter = te$quarter, test_year = Y, actual = te$y,
+    Mean = p_mean, `AR(1)` = p_ar,
+    Ridge = as.vector(predict(ridge, Xte, s = "lambda.min")),
+    LASSO = as.vector(predict(lasso, Xte, s = "lambda.min")),
+    `Random forest` = predict(rf, te[xs])$predictions,
+    `AutoML leader` = p_aml, `AutoML best single` = p_single
+  ), pred_file, append = file.exists(pred_file))
+  fwrite(data.table(
+    test_year = Y, n_train = nrow(tr), train_end = tail(tr$quarter, 1),
+    leader = leader@model_id, leader_algo = sub("_.*", "", leader@model_id),
+    leader_inner_rmse = lb$rmse[1], best_single = single_id,
+    lasso_nsel = sum(coef(lasso, s = "lambda.min")[-1] != 0),
+    minutes = round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 2)
+  ), fold_file, append = file.exists(fold_file))
+  message(Y, ": leader ", leader@model_id, " (", round(lb$rmse[1], 3), ")")
+}
+
+# --- outer-loop (honest) performance ---
+P <- fread(pred_file)
+models <- setdiff(names(P), c("quarter", "test_year", "actual"))
+E <- P[, lapply(.SD, function(p) p - actual), .SDcols = models]
+gfc <- P$test_year %in% 2008:2009
+summ <- data.table(
+  model      = models,
+  rmse       = sapply(E, rmse),
+  mae        = sapply(E, function(e) mean(abs(e))),
+  rel_ar     = sapply(E, rmse) / rmse(E[["AR(1)"]]),
+  rmse_gfc   = sapply(E, function(e) rmse(e[gfc])),
+  rmse_calm  = sapply(E, function(e) rmse(e[!gfc])),
+  dm_vs_ar   = sapply(E, function(e) dm_t(E[["AR(1)"]], e)),
+  dm_vs_lasso = sapply(E, function(e) dm_t(E[["LASSO"]], e))
+)[order(rmse)]
+fwrite(summ[, lapply(.SD, function(v) if (is.numeric(v)) round(v, 3) else v)],
+       file.path(out_dir, "summary.csv"))
+print(summ)
+
+# --- final model: AutoML on the full sample (what you would deploy) ---
+# Its inner-CV score is optimistic; the honest estimate is the outer RMSE above.
+if (!file.exists(file.path(out_dir, "leaderboard_full.csv"))) {
+  h2o.removeAll()
+  allh <- as.h2o(cbind(df[c("y", xs)], fold = blocked_folds(nrow(df), inner_k) - 1L))
+  aml <- h2o.automl(x = xs, y = "y", training_frame = allh, fold_column = "fold",
+                    max_models = max_models, exclude_algos = exclude_algos,
+                    sort_metric = "RMSE", seed = seed, project_name = "nowcast_full")
+  fwrite(as.data.table(as.data.frame(aml@leaderboard)), file.path(out_dir, "leaderboard_full.csv"))
+  lb <- as.data.frame(aml@leaderboard)
+  single <- h2o.getModel(lb$model_id[!grepl("^StackedEnsemble", lb$model_id)][1])
+  vi <- as.data.table(h2o.varimp(single))
+  fwrite(cbind(model = single@model_id, head(vi, 20)), file.path(out_dir, "varimp_full.csv"))
+}
+h2o_stop()

@@ -1,0 +1,801 @@
+learner_id,quarter,truth,response
+Mean,2000 Q1,1.444,3.465
+GLM (alpha=0) [spec 1982-99],2000 Q1,1.444,4.187
+"GBM (depth 13, 30 trees) [spec 1982-99]",2000 Q1,1.444,3.511
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2000 Q1,1.444,4.386
+Random forest (34 trees) [spec 1982-99],2000 Q1,1.444,3.713
+GLM (alpha=0) [spec 1982-2019],2000 Q1,1.444,4.198
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2000 Q1,1.444,4.229
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2000 Q1,1.444,3.969
+Random forest (35 trees) [spec 1982-2019],2000 Q1,1.444,3.668
+AR(1),2000 Q1,1.444,5.274
+Mean,2000 Q2,7.258,3.465
+GLM (alpha=0) [spec 1982-99],2000 Q2,7.258,4.71
+"GBM (depth 13, 30 trees) [spec 1982-99]",2000 Q2,7.258,5.216
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2000 Q2,7.258,4.772
+Random forest (34 trees) [spec 1982-99],2000 Q2,7.258,4.084
+GLM (alpha=0) [spec 1982-2019],2000 Q2,7.258,4.752
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2000 Q2,7.258,4.754
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2000 Q2,7.258,4.739
+Random forest (35 trees) [spec 1982-2019],2000 Q2,7.258,4.116
+AR(1),2000 Q2,7.258,2.481
+Mean,2000 Q3,0.534,3.465
+GLM (alpha=0) [spec 1982-99],2000 Q3,0.534,2.464
+"GBM (depth 13, 30 trees) [spec 1982-99]",2000 Q3,0.534,2.375
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2000 Q3,0.534,3.299
+Random forest (34 trees) [spec 1982-99],2000 Q3,0.534,3.007
+GLM (alpha=0) [spec 1982-2019],2000 Q3,0.534,2.434
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2000 Q3,0.534,2.735
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2000 Q3,0.534,2.979
+Random forest (35 trees) [spec 1982-2019],2000 Q3,0.534,3.021
+AR(1),2000 Q3,0.534,5.547
+Mean,2000 Q4,2.484,3.465
+GLM (alpha=0) [spec 1982-99],2000 Q4,2.484,2.093
+"GBM (depth 13, 30 trees) [spec 1982-99]",2000 Q4,2.484,2.513
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2000 Q4,2.484,3.105
+Random forest (34 trees) [spec 1982-99],2000 Q4,2.484,3.327
+GLM (alpha=0) [spec 1982-2019],2000 Q4,2.484,2.045
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2000 Q4,2.484,2.423
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2000 Q4,2.484,2.946
+Random forest (35 trees) [spec 1982-2019],2000 Q4,2.484,3.338
+AR(1),2000 Q4,2.484,2.001
+Mean,2001 Q1,-1.142,3.437
+GLM (alpha=0) [spec 1982-99],2001 Q1,-1.142,2.207
+"GBM (depth 13, 30 trees) [spec 1982-99]",2001 Q1,-1.142,2.278
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2001 Q1,-1.142,2.649
+Random forest (34 trees) [spec 1982-99],2001 Q1,-1.142,2.908
+GLM (alpha=0) [spec 1982-2019],2001 Q1,-1.142,2.199
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2001 Q1,-1.142,1.67
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2001 Q1,-1.142,2.472
+Random forest (35 trees) [spec 1982-2019],2001 Q1,-1.142,2.91
+AR(1),2001 Q1,-1.142,3.049
+Mean,2001 Q2,2.331,3.437
+GLM (alpha=0) [spec 1982-99],2001 Q2,2.331,2.401
+"GBM (depth 13, 30 trees) [spec 1982-99]",2001 Q2,2.331,2.448
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2001 Q2,2.331,2.408
+Random forest (34 trees) [spec 1982-99],2001 Q2,2.331,1.401
+GLM (alpha=0) [spec 1982-2019],2001 Q2,2.331,2.42
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2001 Q2,2.331,1.674
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2001 Q2,2.331,2.998
+Random forest (35 trees) [spec 1982-2019],2001 Q2,2.331,1.413
+AR(1),2001 Q2,2.331,1.419
+Mean,2001 Q3,-1.664,3.437
+GLM (alpha=0) [spec 1982-99],2001 Q3,-1.664,2.01
+"GBM (depth 13, 30 trees) [spec 1982-99]",2001 Q3,-1.664,1.529
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2001 Q3,-1.664,2.041
+Random forest (34 trees) [spec 1982-99],2001 Q3,-1.664,1.01
+GLM (alpha=0) [spec 1982-2019],2001 Q3,-1.664,2.028
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2001 Q3,-1.664,0.828
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2001 Q3,-1.664,1.942
+Random forest (35 trees) [spec 1982-2019],2001 Q3,-1.664,1.052
+AR(1),2001 Q3,-1.664,2.98
+Mean,2001 Q4,1.088,3.437
+GLM (alpha=0) [spec 1982-99],2001 Q4,1.088,0.492
+"GBM (depth 13, 30 trees) [spec 1982-99]",2001 Q4,1.088,2.506
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2001 Q4,1.088,2.738
+Random forest (34 trees) [spec 1982-99],2001 Q4,1.088,0.528
+GLM (alpha=0) [spec 1982-2019],2001 Q4,1.088,0.486
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2001 Q4,1.088,0.327
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2001 Q4,1.088,-1.753
+Random forest (35 trees) [spec 1982-2019],2001 Q4,1.088,0.409
+AR(1),2001 Q4,1.088,1.185
+Mean,2002 Q1,3.483,3.272
+GLM (alpha=0) [spec 1982-99],2002 Q1,3.483,3.022
+"GBM (depth 13, 30 trees) [spec 1982-99]",2002 Q1,3.483,1.968
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2002 Q1,3.483,2.908
+Random forest (34 trees) [spec 1982-99],2002 Q1,3.483,2.901
+GLM (alpha=0) [spec 1982-2019],2002 Q1,3.483,3.041
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2002 Q1,3.483,4.083
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2002 Q1,3.483,3.495
+Random forest (35 trees) [spec 1982-2019],2002 Q1,3.483,2.932
+AR(1),2002 Q1,3.483,2.309
+Mean,2002 Q2,2.416,3.272
+GLM (alpha=0) [spec 1982-99],2002 Q2,2.416,3.288
+"GBM (depth 13, 30 trees) [spec 1982-99]",2002 Q2,2.416,1.628
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2002 Q2,2.416,1.752
+Random forest (34 trees) [spec 1982-99],2002 Q2,2.416,2.072
+GLM (alpha=0) [spec 1982-2019],2002 Q2,2.416,3.297
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2002 Q2,2.416,2.614
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2002 Q2,2.416,0.235
+Random forest (35 trees) [spec 1982-2019],2002 Q2,2.416,2.035
+AR(1),2002 Q2,2.416,3.399
+Mean,2002 Q3,1.774,3.272
+GLM (alpha=0) [spec 1982-99],2002 Q3,1.774,3.004
+"GBM (depth 13, 30 trees) [spec 1982-99]",2002 Q3,1.774,1.032
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2002 Q3,1.774,1.316
+Random forest (34 trees) [spec 1982-99],2002 Q3,1.774,1.552
+GLM (alpha=0) [spec 1982-2019],2002 Q3,1.774,2.976
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2002 Q3,1.774,1.678
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2002 Q3,1.774,-0.466
+Random forest (35 trees) [spec 1982-2019],2002 Q3,1.774,1.548
+AR(1),2002 Q3,1.774,2.913
+Mean,2002 Q4,0.619,3.272
+GLM (alpha=0) [spec 1982-99],2002 Q4,0.619,2.574
+"GBM (depth 13, 30 trees) [spec 1982-99]",2002 Q4,0.619,2.452
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2002 Q4,0.619,1.626
+Random forest (34 trees) [spec 1982-99],2002 Q4,0.619,1.934
+GLM (alpha=0) [spec 1982-2019],2002 Q4,0.619,2.548
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2002 Q4,0.619,3.026
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2002 Q4,0.619,1.949
+Random forest (35 trees) [spec 1982-2019],2002 Q4,0.619,1.919
+AR(1),2002 Q4,0.619,2.621
+Mean,2003 Q1,2.213,3.215
+GLM (alpha=0) [spec 1982-99],2003 Q1,2.213,3.247
+"GBM (depth 13, 30 trees) [spec 1982-99]",2003 Q1,2.213,3.58
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2003 Q1,2.213,3.509
+Random forest (34 trees) [spec 1982-99],2003 Q1,2.213,4.257
+GLM (alpha=0) [spec 1982-2019],2003 Q1,2.213,3.238
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2003 Q1,2.213,5.458
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2003 Q1,2.213,6.15
+Random forest (35 trees) [spec 1982-2019],2003 Q1,2.213,4.328
+AR(1),2003 Q1,2.213,2.056
+Mean,2003 Q2,3.426,3.215
+GLM (alpha=0) [spec 1982-99],2003 Q2,3.426,1.682
+"GBM (depth 13, 30 trees) [spec 1982-99]",2003 Q2,3.426,2.038
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2003 Q2,3.426,1.707
+Random forest (34 trees) [spec 1982-99],2003 Q2,3.426,1.396
+GLM (alpha=0) [spec 1982-2019],2003 Q2,3.426,1.626
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2003 Q2,3.426,1.576
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2003 Q2,3.426,0.813
+Random forest (35 trees) [spec 1982-2019],2003 Q2,3.426,1.442
+AR(1),2003 Q2,3.426,2.785
+Mean,2003 Q3,6.736,3.215
+GLM (alpha=0) [spec 1982-99],2003 Q3,6.736,3.734
+"GBM (depth 13, 30 trees) [spec 1982-99]",2003 Q3,6.736,1.325
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2003 Q3,6.736,2.082
+Random forest (34 trees) [spec 1982-99],2003 Q3,6.736,2.808
+GLM (alpha=0) [spec 1982-2019],2003 Q3,6.736,3.743
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2003 Q3,6.736,2.168
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2003 Q3,6.736,2.451
+Random forest (35 trees) [spec 1982-2019],2003 Q3,6.736,2.623
+AR(1),2003 Q3,6.736,3.339
+Mean,2003 Q4,4.567,3.215
+GLM (alpha=0) [spec 1982-99],2003 Q4,4.567,3.434
+"GBM (depth 13, 30 trees) [spec 1982-99]",2003 Q4,4.567,4.355
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2003 Q4,4.567,3.751
+Random forest (34 trees) [spec 1982-99],2003 Q4,4.567,2.992
+GLM (alpha=0) [spec 1982-2019],2003 Q4,4.567,3.407
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2003 Q4,4.567,3.197
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2003 Q4,4.567,3.685
+Random forest (35 trees) [spec 1982-2019],2003 Q4,4.567,2.978
+AR(1),2003 Q4,4.567,4.851
+Mean,2004 Q1,2.129,3.262
+GLM (alpha=0) [spec 1982-99],2004 Q1,2.129,3.829
+"GBM (depth 13, 30 trees) [spec 1982-99]",2004 Q1,2.129,2.453
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2004 Q1,2.129,2.815
+Random forest (34 trees) [spec 1982-99],2004 Q1,2.129,2.831
+GLM (alpha=0) [spec 1982-2019],2004 Q1,2.129,3.814
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2004 Q1,2.129,2.614
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2004 Q1,2.129,4.322
+Random forest (35 trees) [spec 1982-2019],2004 Q1,2.129,2.801
+AR(1),2004 Q1,2.129,3.902
+Mean,2004 Q2,3.037,3.262
+GLM (alpha=0) [spec 1982-99],2004 Q2,3.037,5.428
+"GBM (depth 13, 30 trees) [spec 1982-99]",2004 Q2,3.037,4.274
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2004 Q2,3.037,5.221
+Random forest (34 trees) [spec 1982-99],2004 Q2,3.037,4.218
+GLM (alpha=0) [spec 1982-2019],2004 Q2,3.037,5.487
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2004 Q2,3.037,5.712
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2004 Q2,3.037,4.36
+Random forest (35 trees) [spec 1982-2019],2004 Q2,3.037,4.113
+AR(1),2004 Q2,3.037,2.793
+Mean,2004 Q3,3.764,3.262
+GLM (alpha=0) [spec 1982-99],2004 Q3,3.764,4.247
+"GBM (depth 13, 30 trees) [spec 1982-99]",2004 Q3,3.764,5.341
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2004 Q3,3.764,4.324
+Random forest (34 trees) [spec 1982-99],2004 Q3,3.764,4.976
+GLM (alpha=0) [spec 1982-2019],2004 Q3,3.764,4.243
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2004 Q3,3.764,4.947
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2004 Q3,3.764,4.333
+Random forest (35 trees) [spec 1982-2019],2004 Q3,3.764,4.897
+AR(1),2004 Q3,3.764,3.206
+Mean,2004 Q4,3.987,3.262
+GLM (alpha=0) [spec 1982-99],2004 Q4,3.987,4.568
+"GBM (depth 13, 30 trees) [spec 1982-99]",2004 Q4,3.987,6.177
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2004 Q4,3.987,5.141
+Random forest (34 trees) [spec 1982-99],2004 Q4,3.987,5.573
+GLM (alpha=0) [spec 1982-2019],2004 Q4,3.987,4.578
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2004 Q4,3.987,5.628
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2004 Q4,3.987,6.273
+Random forest (35 trees) [spec 1982-2019],2004 Q4,3.987,5.563
+AR(1),2004 Q4,3.987,3.536
+Mean,2005 Q1,4.404,3.26
+GLM (alpha=0) [spec 1982-99],2005 Q1,4.404,3.36
+"GBM (depth 13, 30 trees) [spec 1982-99]",2005 Q1,4.404,2.845
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2005 Q1,4.404,2.834
+Random forest (34 trees) [spec 1982-99],2005 Q1,4.404,3.605
+GLM (alpha=0) [spec 1982-2019],2005 Q1,4.404,3.326
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2005 Q1,4.404,2.789
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2005 Q1,4.404,4.907
+Random forest (35 trees) [spec 1982-2019],2005 Q1,4.404,3.596
+AR(1),2005 Q1,4.404,3.629
+Mean,2005 Q2,1.842,3.26
+GLM (alpha=0) [spec 1982-99],2005 Q2,1.842,3.643
+"GBM (depth 13, 30 trees) [spec 1982-99]",2005 Q2,1.842,3.197
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2005 Q2,1.842,3.009
+Random forest (34 trees) [spec 1982-99],2005 Q2,1.842,3.384
+GLM (alpha=0) [spec 1982-2019],2005 Q2,1.842,3.619
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2005 Q2,1.842,2.96
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2005 Q2,1.842,2.507
+Random forest (35 trees) [spec 1982-2019],2005 Q2,1.842,3.46
+AR(1),2005 Q2,1.842,3.817
+Mean,2005 Q3,3.55,3.26
+GLM (alpha=0) [spec 1982-99],2005 Q3,3.55,3.823
+"GBM (depth 13, 30 trees) [spec 1982-99]",2005 Q3,3.55,3.406
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2005 Q3,3.55,3.517
+Random forest (34 trees) [spec 1982-99],2005 Q3,3.55,3.158
+GLM (alpha=0) [spec 1982-2019],2005 Q3,3.55,3.817
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2005 Q3,3.55,2.968
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2005 Q3,3.55,2.846
+Random forest (35 trees) [spec 1982-2019],2005 Q3,3.55,3.109
+AR(1),2005 Q3,3.55,2.662
+Mean,2005 Q4,2.518,3.26
+GLM (alpha=0) [spec 1982-99],2005 Q4,2.518,3.375
+"GBM (depth 13, 30 trees) [spec 1982-99]",2005 Q4,2.518,4.833
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2005 Q4,2.518,4.013
+Random forest (34 trees) [spec 1982-99],2005 Q4,2.518,4.989
+GLM (alpha=0) [spec 1982-2019],2005 Q4,2.518,3.343
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2005 Q4,2.518,4.861
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2005 Q4,2.518,3.069
+Random forest (35 trees) [spec 1982-2019],2005 Q4,2.518,4.899
+AR(1),2005 Q4,2.518,3.432
+Mean,2006 Q1,5.286,3.253
+GLM (alpha=0) [spec 1982-99],2006 Q1,5.286,4.602
+"GBM (depth 13, 30 trees) [spec 1982-99]",2006 Q1,5.286,3.494
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2006 Q1,5.286,3.63
+Random forest (34 trees) [spec 1982-99],2006 Q1,5.286,3.047
+GLM (alpha=0) [spec 1982-2019],2006 Q1,5.286,4.62
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2006 Q1,5.286,4.341
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2006 Q1,5.286,4.42
+Random forest (35 trees) [spec 1982-2019],2006 Q1,5.286,2.982
+AR(1),2006 Q1,5.286,2.957
+Mean,2006 Q2,0.934,3.253
+GLM (alpha=0) [spec 1982-99],2006 Q2,0.934,3.659
+"GBM (depth 13, 30 trees) [spec 1982-99]",2006 Q2,0.934,3.25
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2006 Q2,0.934,3.387
+Random forest (34 trees) [spec 1982-99],2006 Q2,0.934,3.159
+GLM (alpha=0) [spec 1982-2019],2006 Q2,0.934,3.633
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2006 Q2,0.934,3.326
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2006 Q2,0.934,3.086
+Random forest (35 trees) [spec 1982-2019],2006 Q2,0.934,3.176
+AR(1),2006 Q2,0.934,4.191
+Mean,2006 Q3,0.618,3.253
+GLM (alpha=0) [spec 1982-99],2006 Q3,0.618,2.735
+"GBM (depth 13, 30 trees) [spec 1982-99]",2006 Q3,0.618,1.658
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2006 Q3,0.618,2.72
+Random forest (34 trees) [spec 1982-99],2006 Q3,0.618,2.018
+GLM (alpha=0) [spec 1982-2019],2006 Q3,0.618,2.717
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2006 Q3,0.618,3.044
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2006 Q3,0.618,1.546
+Random forest (35 trees) [spec 1982-2019],2006 Q3,0.618,2.06
+AR(1),2006 Q3,0.618,2.251
+Mean,2006 Q4,3.393,3.253
+GLM (alpha=0) [spec 1982-99],2006 Q4,3.393,3.22
+"GBM (depth 13, 30 trees) [spec 1982-99]",2006 Q4,3.393,2.701
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2006 Q4,3.393,2.98
+Random forest (34 trees) [spec 1982-99],2006 Q4,3.393,2.247
+GLM (alpha=0) [spec 1982-2019],2006 Q4,3.393,3.226
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2006 Q4,3.393,1.21
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2006 Q4,3.393,1.36
+Random forest (35 trees) [spec 1982-2019],2006 Q4,3.393,2.301
+AR(1),2006 Q4,3.393,2.11
+Mean,2007 Q1,0.941,3.225
+GLM (alpha=0) [spec 1982-99],2007 Q1,0.941,2.966
+"GBM (depth 13, 30 trees) [spec 1982-99]",2007 Q1,0.941,2.651
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2007 Q1,0.941,3.091
+Random forest (34 trees) [spec 1982-99],2007 Q1,0.941,2.324
+GLM (alpha=0) [spec 1982-2019],2007 Q1,0.941,2.974
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2007 Q1,0.941,2.827
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2007 Q1,0.941,3.547
+Random forest (35 trees) [spec 1982-2019],2007 Q1,0.941,2.316
+AR(1),2007 Q1,0.941,3.331
+Mean,2007 Q2,2.285,3.225
+GLM (alpha=0) [spec 1982-99],2007 Q2,2.285,3.639
+"GBM (depth 13, 30 trees) [spec 1982-99]",2007 Q2,2.285,4.449
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2007 Q2,2.285,4.239
+Random forest (34 trees) [spec 1982-99],2007 Q2,2.285,3.84
+GLM (alpha=0) [spec 1982-2019],2007 Q2,2.285,3.671
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2007 Q2,2.285,4.904
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2007 Q2,2.285,3.901
+Random forest (35 trees) [spec 1982-2019],2007 Q2,2.285,3.782
+AR(1),2007 Q2,2.285,2.269
+Mean,2007 Q3,2.167,3.225
+GLM (alpha=0) [spec 1982-99],2007 Q3,2.167,2.293
+"GBM (depth 13, 30 trees) [spec 1982-99]",2007 Q3,2.167,2.222
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2007 Q3,2.167,1.642
+Random forest (34 trees) [spec 1982-99],2007 Q3,2.167,2.048
+GLM (alpha=0) [spec 1982-2019],2007 Q3,2.167,2.293
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2007 Q3,2.167,1.694
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2007 Q3,2.167,1.882
+Random forest (35 trees) [spec 1982-2019],2007 Q3,2.167,2.03
+AR(1),2007 Q3,2.167,2.851
+Mean,2007 Q4,2.424,3.225
+GLM (alpha=0) [spec 1982-99],2007 Q4,2.424,1.294
+"GBM (depth 13, 30 trees) [spec 1982-99]",2007 Q4,2.424,1.823
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2007 Q4,2.424,1.108
+Random forest (34 trees) [spec 1982-99],2007 Q4,2.424,2.55
+GLM (alpha=0) [spec 1982-2019],2007 Q4,2.424,1.25
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2007 Q4,2.424,2.73
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2007 Q4,2.424,2.389
+Random forest (35 trees) [spec 1982-2019],2007 Q4,2.424,2.495
+AR(1),2007 Q4,2.424,2.8
+Mean,2008 Q1,-2.305,3.176
+GLM (alpha=0) [spec 1982-99],2008 Q1,-2.305,4.821
+"GBM (depth 13, 30 trees) [spec 1982-99]",2008 Q1,-2.305,1.087
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2008 Q1,-2.305,1.485
+Random forest (34 trees) [spec 1982-99],2008 Q1,-2.305,2.041
+GLM (alpha=0) [spec 1982-2019],2008 Q1,-2.305,5.226
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2008 Q1,-2.305,1.398
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2008 Q1,-2.305,-1.089
+Random forest (35 trees) [spec 1982-2019],2008 Q1,-2.305,1.879
+AR(1),2008 Q1,-2.305,2.878
+Mean,2008 Q2,2.06,3.176
+GLM (alpha=0) [spec 1982-99],2008 Q2,2.06,-2.362
+"GBM (depth 13, 30 trees) [spec 1982-99]",2008 Q2,2.06,1.515
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2008 Q2,2.06,1.035
+Random forest (34 trees) [spec 1982-99],2008 Q2,2.06,1.365
+GLM (alpha=0) [spec 1982-2019],2008 Q2,2.06,-2.526
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2008 Q2,2.06,0.558
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2008 Q2,2.06,1.508
+Random forest (35 trees) [spec 1982-2019],2008 Q2,2.06,1.399
+AR(1),2008 Q2,2.06,0.827
+Mean,2008 Q3,-2.171,3.176
+GLM (alpha=0) [spec 1982-99],2008 Q3,-2.171,-0.174
+"GBM (depth 13, 30 trees) [spec 1982-99]",2008 Q3,-2.171,0.333
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2008 Q3,-2.171,0.857
+Random forest (34 trees) [spec 1982-99],2008 Q3,-2.171,0.382
+GLM (alpha=0) [spec 1982-2019],2008 Q3,-2.171,-0.259
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2008 Q3,-2.171,-1.796
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2008 Q3,-2.171,-2.72
+Random forest (35 trees) [spec 1982-2019],2008 Q3,-2.171,0.324
+AR(1),2008 Q3,-2.171,2.72
+Mean,2008 Q4,-8.75,3.176
+GLM (alpha=0) [spec 1982-99],2008 Q4,-8.75,-1.277
+"GBM (depth 13, 30 trees) [spec 1982-99]",2008 Q4,-8.75,1.376
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2008 Q4,-8.75,2.194
+Random forest (34 trees) [spec 1982-99],2008 Q4,-8.75,0.789
+GLM (alpha=0) [spec 1982-2019],2008 Q4,-8.75,-1.355
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2008 Q4,-8.75,0.801
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2008 Q4,-8.75,-2.071
+Random forest (35 trees) [spec 1982-2019],2008 Q4,-8.75,0.807
+AR(1),2008 Q4,-8.75,0.885
+Mean,2009 Q1,-4.516,2.955
+GLM (alpha=0) [spec 1982-99],2009 Q1,-4.516,-5.045
+"GBM (depth 13, 30 trees) [spec 1982-99]",2009 Q1,-4.516,-0.013
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2009 Q1,-4.516,0.538
+Random forest (34 trees) [spec 1982-99],2009 Q1,-4.516,-3.8
+GLM (alpha=0) [spec 1982-2019],2009 Q1,-4.516,-5.137
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2009 Q1,-4.516,-5.712
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2009 Q1,-4.516,-4.948
+Random forest (35 trees) [spec 1982-2019],2009 Q1,-4.516,-3.669
+AR(1),2009 Q1,-4.516,-2.975
+Mean,2009 Q2,-0.576,2.955
+GLM (alpha=0) [spec 1982-99],2009 Q2,-0.576,-3.06
+"GBM (depth 13, 30 trees) [spec 1982-99]",2009 Q2,-0.576,-0.415
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2009 Q2,-0.576,0.999
+Random forest (34 trees) [spec 1982-99],2009 Q2,-0.576,-3.979
+GLM (alpha=0) [spec 1982-2019],2009 Q2,-0.576,-3.105
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2009 Q2,-0.576,-4.172
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2009 Q2,-0.576,-4.681
+Random forest (35 trees) [spec 1982-2019],2009 Q2,-0.576,-3.753
+AR(1),2009 Q2,-0.576,-0.838
+Mean,2009 Q3,1.454,2.955
+GLM (alpha=0) [spec 1982-99],2009 Q3,1.454,0.268
+"GBM (depth 13, 30 trees) [spec 1982-99]",2009 Q3,1.454,1.684
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2009 Q3,1.454,3.053
+Random forest (34 trees) [spec 1982-99],2009 Q3,1.454,-0.753
+GLM (alpha=0) [spec 1982-2019],2009 Q3,1.454,0.312
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2009 Q3,1.454,-0.41
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2009 Q3,1.454,-0.491
+Random forest (35 trees) [spec 1982-2019],2009 Q3,1.454,-0.578
+AR(1),2009 Q3,1.454,1.152
+Mean,2009 Q4,4.37,2.955
+GLM (alpha=0) [spec 1982-99],2009 Q4,4.37,1.374
+"GBM (depth 13, 30 trees) [spec 1982-99]",2009 Q4,4.37,1.123
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2009 Q4,4.37,2.641
+Random forest (34 trees) [spec 1982-99],2009 Q4,4.37,-1.436
+GLM (alpha=0) [spec 1982-2019],2009 Q4,4.37,1.383
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2009 Q4,4.37,-0.658
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2009 Q4,4.37,0.218
+Random forest (35 trees) [spec 1982-2019],2009 Q4,4.37,-1.272
+AR(1),2009 Q4,4.37,2.177
+Mean,2010 Q1,1.536,2.856
+GLM (alpha=0) [spec 1982-99],2010 Q1,1.536,2.152
+"GBM (depth 13, 30 trees) [spec 1982-99]",2010 Q1,1.536,2.292
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2010 Q1,1.536,3.141
+Random forest (34 trees) [spec 1982-99],2010 Q1,1.536,2.074
+GLM (alpha=0) [spec 1982-2019],2010 Q1,1.536,2.129
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2010 Q1,1.536,2.296
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2010 Q1,1.536,2.467
+Random forest (35 trees) [spec 1982-2019],2010 Q1,1.536,2.145
+AR(1),2010 Q1,1.536,3.68
+Mean,2010 Q2,3.671,2.856
+GLM (alpha=0) [spec 1982-99],2010 Q2,3.671,2.413
+"GBM (depth 13, 30 trees) [spec 1982-99]",2010 Q2,3.671,3.096
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2010 Q2,3.671,4.06
+Random forest (34 trees) [spec 1982-99],2010 Q2,3.671,1.811
+GLM (alpha=0) [spec 1982-2019],2010 Q2,3.671,2.424
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2010 Q2,3.671,2.854
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2010 Q2,3.671,3.162
+Random forest (35 trees) [spec 1982-2019],2010 Q2,3.671,1.856
+AR(1),2010 Q2,3.671,2.213
+Mean,2010 Q3,2.938,2.856
+GLM (alpha=0) [spec 1982-99],2010 Q3,2.938,1.907
+"GBM (depth 13, 30 trees) [spec 1982-99]",2010 Q3,2.938,2.467
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2010 Q3,2.938,2.353
+Random forest (34 trees) [spec 1982-99],2010 Q3,2.938,0.684
+GLM (alpha=0) [spec 1982-2019],2010 Q3,2.938,1.899
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2010 Q3,2.938,2.242
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2010 Q3,2.938,0.915
+Random forest (35 trees) [spec 1982-2019],2010 Q3,2.938,0.717
+AR(1),2010 Q3,2.938,3.319
+Mean,2010 Q4,2.003,2.856
+GLM (alpha=0) [spec 1982-99],2010 Q4,2.003,2.255
+"GBM (depth 13, 30 trees) [spec 1982-99]",2010 Q4,2.003,2.221
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2010 Q4,2.003,3.564
+Random forest (34 trees) [spec 1982-99],2010 Q4,2.003,1.298
+GLM (alpha=0) [spec 1982-2019],2010 Q4,2.003,2.264
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2010 Q4,2.003,1.578
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2010 Q4,2.003,3.148
+Random forest (35 trees) [spec 1982-2019],2010 Q4,2.003,1.319
+AR(1),2010 Q4,2.003,2.939
+Mean,2011 Q1,-0.963,2.845
+GLM (alpha=0) [spec 1982-99],2011 Q1,-0.963,1.977
+"GBM (depth 13, 30 trees) [spec 1982-99]",2011 Q1,-0.963,2.131
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2011 Q1,-0.963,2.455
+Random forest (34 trees) [spec 1982-99],2011 Q1,-0.963,2.235
+GLM (alpha=0) [spec 1982-2019],2011 Q1,-0.963,1.931
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2011 Q1,-0.963,2.083
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2011 Q1,-0.963,2.284
+Random forest (35 trees) [spec 1982-2019],2011 Q1,-0.963,2.284
+AR(1),2011 Q1,-0.963,2.442
+Mean,2011 Q2,2.85,2.845
+GLM (alpha=0) [spec 1982-99],2011 Q2,2.85,1.284
+"GBM (depth 13, 30 trees) [spec 1982-99]",2011 Q2,2.85,1.51
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2011 Q2,2.85,1.293
+Random forest (34 trees) [spec 1982-99],2011 Q2,2.85,2.139
+GLM (alpha=0) [spec 1982-2019],2011 Q2,2.85,1.197
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2011 Q2,2.85,2.157
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2011 Q2,2.85,1.989
+Random forest (35 trees) [spec 1982-2019],2011 Q2,2.85,2.118
+AR(1),2011 Q2,2.85,0.924
+Mean,2011 Q3,-0.111,2.845
+GLM (alpha=0) [spec 1982-99],2011 Q3,-0.111,2.672
+"GBM (depth 13, 30 trees) [spec 1982-99]",2011 Q3,-0.111,3.221
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2011 Q3,-0.111,2.477
+Random forest (34 trees) [spec 1982-99],2011 Q3,-0.111,3.013
+GLM (alpha=0) [spec 1982-2019],2011 Q3,-0.111,2.694
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2011 Q3,-0.111,3.695
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2011 Q3,-0.111,1.415
+Random forest (35 trees) [spec 1982-2019],2011 Q3,-0.111,3.027
+AR(1),2011 Q3,-0.111,2.876
+Mean,2011 Q4,4.61,2.845
+GLM (alpha=0) [spec 1982-99],2011 Q4,4.61,2.98
+"GBM (depth 13, 30 trees) [spec 1982-99]",2011 Q4,4.61,3.081
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2011 Q4,4.61,2.982
+Random forest (34 trees) [spec 1982-99],2011 Q4,4.61,2.6
+GLM (alpha=0) [spec 1982-2019],2011 Q4,4.61,3.025
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2011 Q4,4.61,3.532
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2011 Q4,4.61,3.09
+Random forest (35 trees) [spec 1982-2019],2011 Q4,4.61,2.591
+AR(1),2011 Q4,4.61,1.36
+Mean,2012 Q1,3.12,2.803
+GLM (alpha=0) [spec 1982-99],2012 Q1,3.12,3.292
+"GBM (depth 13, 30 trees) [spec 1982-99]",2012 Q1,3.12,3.398
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2012 Q1,3.12,4.464
+Random forest (34 trees) [spec 1982-99],2012 Q1,3.12,3.439
+GLM (alpha=0) [spec 1982-2019],2012 Q1,3.12,3.31
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2012 Q1,3.12,4.397
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2012 Q1,3.12,5.603
+Random forest (35 trees) [spec 1982-2019],2012 Q1,3.12,3.447
+AR(1),2012 Q1,3.12,3.738
+Mean,2012 Q2,1.717,2.803
+GLM (alpha=0) [spec 1982-99],2012 Q2,1.717,2.382
+"GBM (depth 13, 30 trees) [spec 1982-99]",2012 Q2,1.717,2.174
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2012 Q2,1.717,2.648
+Random forest (34 trees) [spec 1982-99],2012 Q2,1.717,2.275
+GLM (alpha=0) [spec 1982-2019],2012 Q2,1.717,2.374
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2012 Q2,1.717,3.14
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2012 Q2,1.717,2.942
+Random forest (35 trees) [spec 1982-2019],2012 Q2,1.717,2.32
+AR(1),2012 Q2,1.717,2.998
+Mean,2012 Q3,0.539,2.803
+GLM (alpha=0) [spec 1982-99],2012 Q3,0.539,2.263
+"GBM (depth 13, 30 trees) [spec 1982-99]",2012 Q3,0.539,2.163
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2012 Q3,0.539,1.207
+Random forest (34 trees) [spec 1982-99],2012 Q3,0.539,1.306
+GLM (alpha=0) [spec 1982-2019],2012 Q3,0.539,2.268
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2012 Q3,0.539,2.34
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2012 Q3,0.539,2.786
+Random forest (35 trees) [spec 1982-2019],2012 Q3,0.539,1.365
+AR(1),2012 Q3,0.539,2.301
+Mean,2012 Q4,0.455,2.803
+GLM (alpha=0) [spec 1982-99],2012 Q4,0.455,2.018
+"GBM (depth 13, 30 trees) [spec 1982-99]",2012 Q4,0.455,2.108
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2012 Q4,0.455,1.855
+Random forest (34 trees) [spec 1982-99],2012 Q4,0.455,2.019
+GLM (alpha=0) [spec 1982-2019],2012 Q4,0.455,1.994
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2012 Q4,0.455,3.093
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2012 Q4,0.455,1.519
+Random forest (35 trees) [spec 1982-2019],2012 Q4,0.455,2.092
+AR(1),2012 Q4,0.455,1.716
+Mean,2013 Q1,3.527,2.76
+GLM (alpha=0) [spec 1982-99],2013 Q1,3.527,2.608
+"GBM (depth 13, 30 trees) [spec 1982-99]",2013 Q1,3.527,2.019
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2013 Q1,3.527,1.927
+Random forest (34 trees) [spec 1982-99],2013 Q1,3.527,2.26
+GLM (alpha=0) [spec 1982-2019],2013 Q1,3.527,2.603
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2013 Q1,3.527,2.06
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2013 Q1,3.527,2.252
+Random forest (35 trees) [spec 1982-2019],2013 Q1,3.527,2.211
+AR(1),2013 Q1,3.527,1.628
+Mean,2013 Q2,0.493,2.76
+GLM (alpha=0) [spec 1982-99],2013 Q2,0.493,2.18
+"GBM (depth 13, 30 trees) [spec 1982-99]",2013 Q2,0.493,1.911
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2013 Q2,0.493,1.762
+Random forest (34 trees) [spec 1982-99],2013 Q2,0.493,1.789
+GLM (alpha=0) [spec 1982-2019],2013 Q2,0.493,2.151
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2013 Q2,0.493,1.232
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2013 Q2,0.493,1.633
+Random forest (35 trees) [spec 1982-2019],2013 Q2,0.493,1.795
+AR(1),2013 Q2,0.493,3.163
+Mean,2013 Q3,3.121,2.76
+GLM (alpha=0) [spec 1982-99],2013 Q3,3.121,2.125
+"GBM (depth 13, 30 trees) [spec 1982-99]",2013 Q3,3.121,2.133
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2013 Q3,3.121,1.987
+Random forest (34 trees) [spec 1982-99],2013 Q3,3.121,2.266
+GLM (alpha=0) [spec 1982-2019],2013 Q3,3.121,2.105
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2013 Q3,3.121,2.651
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2013 Q3,3.121,1.75
+Random forest (35 trees) [spec 1982-2019],2013 Q3,3.121,2.174
+AR(1),2013 Q3,3.121,1.647
+Mean,2013 Q4,3.18,2.76
+GLM (alpha=0) [spec 1982-99],2013 Q4,3.18,2.919
+"GBM (depth 13, 30 trees) [spec 1982-99]",2013 Q4,3.18,2.682
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2013 Q4,3.18,2.599
+Random forest (34 trees) [spec 1982-99],2013 Q4,3.18,2.443
+GLM (alpha=0) [spec 1982-2019],2013 Q4,3.18,2.896
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2013 Q4,3.18,2.163
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2013 Q4,3.18,2.176
+Random forest (35 trees) [spec 1982-2019],2013 Q4,3.18,2.389
+AR(1),2013 Q4,3.18,2.96
+Mean,2014 Q1,-1.132,2.754
+GLM (alpha=0) [spec 1982-99],2014 Q1,-1.132,1.56
+"GBM (depth 13, 30 trees) [spec 1982-99]",2014 Q1,-1.132,1.489
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2014 Q1,-1.132,0.983
+Random forest (34 trees) [spec 1982-99],2014 Q1,-1.132,2.034
+GLM (alpha=0) [spec 1982-2019],2014 Q1,-1.132,1.498
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2014 Q1,-1.132,1.409
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2014 Q1,-1.132,2.285
+Random forest (35 trees) [spec 1982-2019],2014 Q1,-1.132,1.99
+AR(1),2014 Q1,-1.132,2.992
+Mean,2014 Q2,5.378,2.754
+GLM (alpha=0) [spec 1982-99],2014 Q2,5.378,3.504
+"GBM (depth 13, 30 trees) [spec 1982-99]",2014 Q2,5.378,2.253
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2014 Q2,5.378,2.926
+Random forest (34 trees) [spec 1982-99],2014 Q2,5.378,3.409
+GLM (alpha=0) [spec 1982-2019],2014 Q2,5.378,3.504
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2014 Q2,5.378,2.886
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2014 Q2,5.378,1.761
+Random forest (35 trees) [spec 1982-2019],2014 Q2,5.378,3.426
+AR(1),2014 Q2,5.378,0.88
+Mean,2014 Q3,4.854,2.754
+GLM (alpha=0) [spec 1982-99],2014 Q3,4.854,3.09
+"GBM (depth 13, 30 trees) [spec 1982-99]",2014 Q3,4.854,3.638
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2014 Q3,4.854,3.56
+Random forest (34 trees) [spec 1982-99],2014 Q3,4.854,3.183
+GLM (alpha=0) [spec 1982-2019],2014 Q3,4.854,3.084
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2014 Q3,4.854,2.633
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2014 Q3,4.854,3.603
+Random forest (35 trees) [spec 1982-2019],2014 Q3,4.854,3.192
+AR(1),2014 Q3,4.854,4.068
+Mean,2014 Q4,2.245,2.754
+GLM (alpha=0) [spec 1982-99],2014 Q4,2.245,2.355
+"GBM (depth 13, 30 trees) [spec 1982-99]",2014 Q4,2.245,0.835
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2014 Q4,2.245,1.247
+Random forest (34 trees) [spec 1982-99],2014 Q4,2.245,1.925
+GLM (alpha=0) [spec 1982-2019],2014 Q4,2.245,2.333
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2014 Q4,2.245,2.585
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2014 Q4,2.245,1.59
+Random forest (35 trees) [spec 1982-2019],2014 Q4,2.245,1.96
+AR(1),2014 Q4,2.245,3.812
+Mean,2015 Q1,3.127,2.757
+GLM (alpha=0) [spec 1982-99],2015 Q1,3.127,2.601
+"GBM (depth 13, 30 trees) [spec 1982-99]",2015 Q1,3.127,1.87
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2015 Q1,3.127,1.105
+Random forest (34 trees) [spec 1982-99],2015 Q1,3.127,2.175
+GLM (alpha=0) [spec 1982-2019],2015 Q1,3.127,2.602
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2015 Q1,3.127,1.481
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2015 Q1,3.127,0.838
+Random forest (35 trees) [spec 1982-2019],2015 Q1,3.127,2.18
+AR(1),2015 Q1,3.127,2.54
+Mean,2015 Q2,2.955,2.757
+GLM (alpha=0) [spec 1982-99],2015 Q2,2.955,2.182
+"GBM (depth 13, 30 trees) [spec 1982-99]",2015 Q2,2.955,2.353
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2015 Q2,2.955,2.514
+Random forest (34 trees) [spec 1982-99],2015 Q2,2.955,2.352
+GLM (alpha=0) [spec 1982-2019],2015 Q2,2.955,2.14
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2015 Q2,2.955,1.816
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2015 Q2,2.955,2.284
+Random forest (35 trees) [spec 1982-2019],2015 Q2,2.955,2.299
+AR(1),2015 Q2,2.955,2.954
+Mean,2015 Q3,1.32,2.757
+GLM (alpha=0) [spec 1982-99],2015 Q3,1.32,2.663
+"GBM (depth 13, 30 trees) [spec 1982-99]",2015 Q3,1.32,2.392
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2015 Q3,1.32,2.762
+Random forest (34 trees) [spec 1982-99],2015 Q3,1.32,3.246
+GLM (alpha=0) [spec 1982-2019],2015 Q3,1.32,2.633
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2015 Q3,1.32,2.561
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2015 Q3,1.32,2.068
+Random forest (35 trees) [spec 1982-2019],2015 Q3,1.32,3.091
+AR(1),2015 Q3,1.32,2.873
+Mean,2015 Q4,0.13,2.757
+GLM (alpha=0) [spec 1982-99],2015 Q4,0.13,2.731
+"GBM (depth 13, 30 trees) [spec 1982-99]",2015 Q4,0.13,2.937
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2015 Q4,0.13,1.843
+Random forest (34 trees) [spec 1982-99],2015 Q4,0.13,2.933
+GLM (alpha=0) [spec 1982-2019],2015 Q4,0.13,2.751
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2015 Q4,0.13,3.462
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2015 Q4,0.13,3.902
+Random forest (35 trees) [spec 1982-2019],2015 Q4,0.13,2.938
+AR(1),2015 Q4,0.13,2.107
+Mean,2016 Q1,2.009,2.731
+GLM (alpha=0) [spec 1982-99],2016 Q1,2.009,2.769
+"GBM (depth 13, 30 trees) [spec 1982-99]",2016 Q1,2.009,3.118
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2016 Q1,2.009,1.317
+Random forest (34 trees) [spec 1982-99],2016 Q1,2.009,2.229
+GLM (alpha=0) [spec 1982-2019],2016 Q1,2.009,2.769
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2016 Q1,2.009,2.112
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2016 Q1,2.009,0.609
+Random forest (35 trees) [spec 1982-2019],2016 Q1,2.009,2.185
+AR(1),2016 Q1,2.009,1.521
+Mean,2016 Q2,1.877,2.731
+GLM (alpha=0) [spec 1982-99],2016 Q2,1.877,3.054
+"GBM (depth 13, 30 trees) [spec 1982-99]",2016 Q2,1.877,2.478
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2016 Q2,1.877,1.535
+Random forest (34 trees) [spec 1982-99],2016 Q2,1.877,1.839
+GLM (alpha=0) [spec 1982-2019],2016 Q2,1.877,3.079
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2016 Q2,1.877,2.129
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2016 Q2,1.877,3.034
+Random forest (35 trees) [spec 1982-2019],2016 Q2,1.877,1.86
+AR(1),2016 Q2,1.877,2.406
+Mean,2016 Q3,2.163,2.731
+GLM (alpha=0) [spec 1982-99],2016 Q3,2.163,3.286
+"GBM (depth 13, 30 trees) [spec 1982-99]",2016 Q3,2.163,2.748
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2016 Q3,2.163,2.644
+Random forest (34 trees) [spec 1982-99],2016 Q3,2.163,3.012
+GLM (alpha=0) [spec 1982-2019],2016 Q3,2.163,3.312
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2016 Q3,2.163,2.603
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2016 Q3,2.163,2.487
+Random forest (35 trees) [spec 1982-2019],2016 Q3,2.163,2.999
+AR(1),2016 Q3,2.163,2.344
+Mean,2016 Q4,2.006,2.731
+GLM (alpha=0) [spec 1982-99],2016 Q4,2.006,3.161
+"GBM (depth 13, 30 trees) [spec 1982-99]",2016 Q4,2.006,3.334
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2016 Q4,2.006,2.56
+Random forest (34 trees) [spec 1982-99],2016 Q4,2.006,2.604
+GLM (alpha=0) [spec 1982-2019],2016 Q4,2.006,3.181
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2016 Q4,2.006,2.167
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2016 Q4,2.006,3.948
+Random forest (35 trees) [spec 1982-2019],2016 Q4,2.006,2.588
+AR(1),2016 Q4,2.006,2.479
+Mean,2017 Q1,2.261,2.711
+GLM (alpha=0) [spec 1982-99],2017 Q1,2.261,3.007
+"GBM (depth 13, 30 trees) [spec 1982-99]",2017 Q1,2.261,2.246
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2017 Q1,2.261,3.14
+Random forest (34 trees) [spec 1982-99],2017 Q1,2.261,2.45
+GLM (alpha=0) [spec 1982-2019],2017 Q1,2.261,3.006
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2017 Q1,2.261,2.823
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2017 Q1,2.261,2.374
+Random forest (35 trees) [spec 1982-2019],2017 Q1,2.261,2.494
+AR(1),2017 Q1,2.261,2.4
+Mean,2017 Q2,2.132,2.711
+GLM (alpha=0) [spec 1982-99],2017 Q2,2.132,2.705
+"GBM (depth 13, 30 trees) [spec 1982-99]",2017 Q2,2.132,2.661
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2017 Q2,2.132,2.244
+Random forest (34 trees) [spec 1982-99],2017 Q2,2.132,2.956
+GLM (alpha=0) [spec 1982-2019],2017 Q2,2.132,2.679
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2017 Q2,2.132,2.27
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2017 Q2,2.132,3.402
+Random forest (35 trees) [spec 1982-2019],2017 Q2,2.132,2.839
+AR(1),2017 Q2,2.132,2.52
+Mean,2017 Q3,3.151,2.711
+GLM (alpha=0) [spec 1982-99],2017 Q3,3.151,2.614
+"GBM (depth 13, 30 trees) [spec 1982-99]",2017 Q3,3.151,1.721
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2017 Q3,3.151,1.856
+Random forest (34 trees) [spec 1982-99],2017 Q3,3.151,2.676
+GLM (alpha=0) [spec 1982-2019],2017 Q3,3.151,2.608
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2017 Q3,3.151,3.012
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2017 Q3,3.151,2.796
+Random forest (35 trees) [spec 1982-2019],2017 Q3,3.151,2.671
+AR(1),2017 Q3,3.151,2.46
+Mean,2017 Q4,3.484,2.711
+GLM (alpha=0) [spec 1982-99],2017 Q4,3.484,2.929
+"GBM (depth 13, 30 trees) [spec 1982-99]",2017 Q4,3.484,3.171
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2017 Q4,3.484,3.169
+Random forest (34 trees) [spec 1982-99],2017 Q4,3.484,4.035
+GLM (alpha=0) [spec 1982-2019],2017 Q4,3.484,2.91
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2017 Q4,3.484,4.665
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2017 Q4,3.484,4.197
+Random forest (35 trees) [spec 1982-2019],2017 Q4,3.484,4.103
+AR(1),2017 Q4,3.484,2.939
+Mean,2018 Q1,2.52,2.712
+GLM (alpha=0) [spec 1982-99],2018 Q1,2.52,2.787
+"GBM (depth 13, 30 trees) [spec 1982-99]",2018 Q1,2.52,1.86
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2018 Q1,2.52,1.641
+Random forest (34 trees) [spec 1982-99],2018 Q1,2.52,3.479
+GLM (alpha=0) [spec 1982-2019],2018 Q1,2.52,2.765
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2018 Q1,2.52,2.675
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2018 Q1,2.52,0.481
+Random forest (35 trees) [spec 1982-2019],2018 Q1,2.52,3.49
+AR(1),2018 Q1,2.52,3.101
+Mean,2018 Q2,3.454,2.712
+GLM (alpha=0) [spec 1982-99],2018 Q2,3.454,3.03
+"GBM (depth 13, 30 trees) [spec 1982-99]",2018 Q2,3.454,4.118
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2018 Q2,3.454,1.603
+Random forest (34 trees) [spec 1982-99],2018 Q2,3.454,3.234
+GLM (alpha=0) [spec 1982-2019],2018 Q2,3.454,3.017
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2018 Q2,3.454,3.027
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2018 Q2,3.454,2.804
+Random forest (35 trees) [spec 1982-2019],2018 Q2,3.454,3.193
+AR(1),2018 Q2,3.454,2.647
+Mean,2018 Q3,2.884,2.712
+GLM (alpha=0) [spec 1982-99],2018 Q3,2.884,2.852
+"GBM (depth 13, 30 trees) [spec 1982-99]",2018 Q3,2.884,3.696
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2018 Q3,2.884,2.575
+Random forest (34 trees) [spec 1982-99],2018 Q3,2.884,2.744
+GLM (alpha=0) [spec 1982-2019],2018 Q3,2.884,2.851
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2018 Q3,2.884,2.638
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2018 Q3,2.884,4.206
+Random forest (35 trees) [spec 1982-2019],2018 Q3,2.884,2.796
+AR(1),2018 Q3,2.884,3.087
+Mean,2018 Q4,1.084,2.712
+GLM (alpha=0) [spec 1982-99],2018 Q4,1.084,2.413
+"GBM (depth 13, 30 trees) [spec 1982-99]",2018 Q4,1.084,2.98
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2018 Q4,1.084,1.435
+Random forest (34 trees) [spec 1982-99],2018 Q4,1.084,2.689
+GLM (alpha=0) [spec 1982-2019],2018 Q4,1.084,2.38
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2018 Q4,1.084,2.523
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2018 Q4,1.084,3.414
+Random forest (35 trees) [spec 1982-2019],2018 Q4,1.084,2.702
+AR(1),2018 Q4,1.084,2.819
+Mean,2019 Q1,3.049,2.706
+GLM (alpha=0) [spec 1982-99],2019 Q1,3.049,2.412
+"GBM (depth 13, 30 trees) [spec 1982-99]",2019 Q1,3.049,2.675
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2019 Q1,3.049,2.716
+Random forest (34 trees) [spec 1982-99],2019 Q1,3.049,2.574
+GLM (alpha=0) [spec 1982-2019],2019 Q1,3.049,2.422
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2019 Q1,3.049,3.303
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2019 Q1,3.049,3.419
+Random forest (35 trees) [spec 1982-2019],2019 Q1,3.049,2.606
+AR(1),2019 Q1,3.049,1.961
+Mean,2019 Q2,1.994,2.706
+GLM (alpha=0) [spec 1982-99],2019 Q2,1.994,1.628
+"GBM (depth 13, 30 trees) [spec 1982-99]",2019 Q2,1.994,1.445
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2019 Q2,1.994,1.513
+Random forest (34 trees) [spec 1982-99],2019 Q2,1.994,1.895
+GLM (alpha=0) [spec 1982-2019],2019 Q2,1.994,1.583
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2019 Q2,1.994,1.7
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2019 Q2,1.994,0.892
+Random forest (35 trees) [spec 1982-2019],2019 Q2,1.994,1.775
+AR(1),2019 Q2,1.994,2.884
+Mean,2019 Q3,2.082,2.706
+GLM (alpha=0) [spec 1982-99],2019 Q3,2.082,2.354
+"GBM (depth 13, 30 trees) [spec 1982-99]",2019 Q3,2.082,3.009
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2019 Q3,2.082,1.648
+Random forest (34 trees) [spec 1982-99],2019 Q3,2.082,2.722
+GLM (alpha=0) [spec 1982-2019],2019 Q3,2.082,2.35
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2019 Q3,2.082,2.23
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2019 Q3,2.082,2.115
+Random forest (35 trees) [spec 1982-2019],2019 Q3,2.082,2.755
+AR(1),2019 Q3,2.082,2.389
+Mean,2019 Q4,2.074,2.706
+GLM (alpha=0) [spec 1982-99],2019 Q4,2.074,1.869
+"GBM (depth 13, 30 trees) [spec 1982-99]",2019 Q4,2.074,1.109
+"XGBoost (depth 9, 67 trees) [spec 1982-99]",2019 Q4,2.074,1.686
+Random forest (34 trees) [spec 1982-99],2019 Q4,2.074,2.146
+GLM (alpha=0) [spec 1982-2019],2019 Q4,2.074,1.824
+"GBM (depth 6, 37 trees) [spec 1982-2019]",2019 Q4,2.074,1.387
+"XGBoost (depth 12, 31 trees) [spec 1982-2019]",2019 Q4,2.074,1.01
+Random forest (35 trees) [spec 1982-2019],2019 Q4,2.074,2.124
+AR(1),2019 Q4,2.074,2.43

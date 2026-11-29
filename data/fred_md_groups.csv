@@ -1,0 +1,131 @@
+series,group
+RPI,Output & income
+W875RX1,Output & income
+INDPRO,Output & income
+IPFPNSS,Output & income
+IPFINAL,Output & income
+IPCONGD,Output & income
+IPDCONGD,Output & income
+IPNCONGD,Output & income
+IPBUSEQ,Output & income
+IPMAT,Output & income
+IPDMAT,Output & income
+IPNMAT,Output & income
+IPMANSICS,Output & income
+IPB51222S,Output & income
+IPFUELS,Output & income
+CUMFNS,Output & income
+HWI,Labour market
+HWIURATIO,Labour market
+CLF16OV,Labour market
+CE16OV,Labour market
+UNRATE,Labour market
+UEMPMEAN,Labour market
+UEMPLT5,Labour market
+UEMP5TO14,Labour market
+UEMP15OV,Labour market
+UEMP15T26,Labour market
+UEMP27OV,Labour market
+CLAIMSx,Labour market
+PAYEMS,Labour market
+USGOOD,Labour market
+CES1021000001,Labour market
+USCONS,Labour market
+MANEMP,Labour market
+DMANEMP,Labour market
+NDMANEMP,Labour market
+SRVPRD,Labour market
+USTPU,Labour market
+USWTRADE,Labour market
+USTRADE,Labour market
+USFIRE,Labour market
+USGOVT,Labour market
+CES0600000007,Labour market
+AWOTMAN,Labour market
+AWHMAN,Labour market
+CES0600000008,Labour market
+CES2000000008,Labour market
+CES3000000008,Labour market
+HOUST,Housing
+HOUSTNE,Housing
+HOUSTMW,Housing
+HOUSTS,Housing
+HOUSTW,Housing
+PERMIT,Housing
+PERMITNE,Housing
+PERMITMW,Housing
+PERMITS,Housing
+PERMITW,Housing
+DPCERA3M086SBEA,"Consumption, orders & inventories"
+CMRMTSPLx,"Consumption, orders & inventories"
+RETAILx,"Consumption, orders & inventories"
+ACOGNO,"Consumption, orders & inventories"
+AMDMNOx,"Consumption, orders & inventories"
+ANDENOx,"Consumption, orders & inventories"
+AMDMUOx,"Consumption, orders & inventories"
+BUSINVx,"Consumption, orders & inventories"
+ISRATIOx,"Consumption, orders & inventories"
+UMCSENTx,"Consumption, orders & inventories"
+M1SL,Money & credit
+M2SL,Money & credit
+M2REAL,Money & credit
+BOGMBASE,Money & credit
+TOTRESNS,Money & credit
+NONBORRES,Money & credit
+BUSLOANS,Money & credit
+REALLN,Money & credit
+NONREVSL,Money & credit
+CONSPI,Money & credit
+MZMSL,Money & credit
+DTCOLNVHFNM,Money & credit
+DTCTHFNM,Money & credit
+INVEST,Money & credit
+FEDFUNDS,Interest & exchange rates
+CP3Mx,Interest & exchange rates
+TB3MS,Interest & exchange rates
+TB6MS,Interest & exchange rates
+GS1,Interest & exchange rates
+GS5,Interest & exchange rates
+GS10,Interest & exchange rates
+AAA,Interest & exchange rates
+BAA,Interest & exchange rates
+COMPAPFFx,Interest & exchange rates
+TB3SMFFM,Interest & exchange rates
+TB6SMFFM,Interest & exchange rates
+T1YFFM,Interest & exchange rates
+T5YFFM,Interest & exchange rates
+T10YFFM,Interest & exchange rates
+AAAFFM,Interest & exchange rates
+BAAFFM,Interest & exchange rates
+TWEXMMTH,Interest & exchange rates
+TWEXAFEGSMTHx,Interest & exchange rates
+EXSZUSx,Interest & exchange rates
+EXJPUSx,Interest & exchange rates
+EXUSUKx,Interest & exchange rates
+EXCAUSx,Interest & exchange rates
+WPSFD49207,Prices
+WPSFD49502,Prices
+WPSID61,Prices
+WPSID62,Prices
+OILPRICEx,Prices
+PPICMM,Prices
+CPIAUCSL,Prices
+CPIAPPSL,Prices
+CPITRNSL,Prices
+CPIMEDSL,Prices
+CUSR0000SAC,Prices
+CUSR0000SAD,Prices
+CUSR0000SAS,Prices
+CPIULFSL,Prices
+CUSR0000SA0L2,Prices
+CUSR0000SA0L5,Prices
+PCEPI,Prices
+DDURRG3M086SBEA,Prices
+DNDGRG3M086SBEA,Prices
+DSERRG3M086SBEA,Prices
+S&P 500,Stock market
+S&P: indust,Stock market
+S&P div yield,Stock market
+S&P PE ratio,Stock market
+VXOCLSx,Stock market
+VIXCLSx,Stock market

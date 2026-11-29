@@ -1,0 +1,21 @@
+# R
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user
+.Renviron
+
+# renv
+renv/library/
+renv/staging/
+renv/local/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Logs of run_all.R --parallel
+output/logs/
