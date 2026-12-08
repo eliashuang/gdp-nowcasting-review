@@ -225,8 +225,10 @@ Before and after the crisis the indicator models are close together and all beat
 - **Leaving the COVID years out of training** helps the penalised models after COVID
   (elastic net 2.14 → 1.70, LASSO 2.29 → 1.75), so 2020–21 distorted their coefficients. The
   AR(1) gets worse (1.44 → 1.87), and none of the differences to it are significant.
-- How to treat COVID in the final analysis (include, exclude from training, or down-weight)
-  remains a decision for the group; these runs show the trade-off.
+- **Our choice:** keep 2020–21 in the data and in training, report it separately, and compare
+  the models on all quarters except COVID (the main run above). Leaving the COVID years out of
+  training is only a check: we saw that it helps before choosing it, which is the same
+  post-hoc problem as clipping. Down-weighting the COVID quarters was not tried.
 
 **First-release target** (`realtime_scores.csv`, Philadelphia Fed Real-Time Data Set, no
 refit): scored against the first published GDP growth instead of the revised 2020-02
@@ -255,7 +257,7 @@ correlated and per-column importance would be misleading. All of this explains t
 | `enet_coefficients.png` | Sparse linear model coefficients, per fold | The elastic net is ridge-like (α = 0.1 in 15 of 20 folds) and keeps ~88 of 379 predictors, but the top ones are stable from 2000 to 2019: industrial production of materials and equipment, construction jobs, payrolls (+), short-term unemployment and the S&P dividend yield (−). |
 | `ale_top_predictors.png` | Accumulated local effects [20] | The elastic net reacts linearly; the random forest is nearly flat for 3 of the 4 predictors and only follows industrial production of materials, most strongly for large falls. |
 | `shap_over_time_*.png` | Shapley values with groups as players [17] | What moved each of the 80 nowcasts. In 2008–09 output and labour pull both nowcasts down; the random forest leans on **housing** — but mainly in 2009 (−2.4 pp on average), after the housing collapse had already happened. |
-| `shap_2008.png` | Shapley values, two single quarters | **Why 2008 was missed.** In 2008 Q1 (actual −2.3) all signals were mildly negative and the nowcasts stayed positive. In 2008 Q4 (actual −8.8) output and labour pulled the elastic net down by 4.3 pp, but **money & credit pushed it up by 1.4 pp**, almost all from the monetary base (`BOGMBASE`, +1.2), which exploded after the Fed's post-Lehman interventions: a link learned in 1982–2007 that broke in the crisis. |
+| `shap_2008.png` | Shapley values, two single quarters | **Why 2008 was missed.** In 2008 Q1 (actual −2.3) all signals were mildly negative and the nowcasts stayed positive. In 2008 Q4 (actual −8.8) output and labour pulled the elastic net down by 4.2 pp, but **money & credit pushed it up by 1.4 pp**, almost all from the monetary base (`BOGMBASE`, +1.2), which exploded after the Fed's post-Lehman interventions: a link learned in 1982–2007 that broke in the crisis. |
 
 ## AutoML specifications re-assessed in mlr3
 
