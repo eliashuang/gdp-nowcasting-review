@@ -7,21 +7,26 @@ analysis (scripts, data, pinned packages, committed outputs). The proposal docum
 included. See [How to review](#how-to-review) below.
 
 **Question.** Can H2O AutoML nowcast US real GDP growth better than simple benchmarks
-(AR(1), LASSO, ridge, elastic net, random forest, PCA factors) once it is evaluated
+(AR(1), LASSO, ridge, elastic net, random forest, OLS on PCA factors) once it is evaluated
 honestly, i.e. with nested, time-ordered resampling?
 
-**Short answer.** AutoML beats AR(1) with quarterly predictors, but simple penalised
-regressions do as well or better everywhere, and none of the differences between the
-good models are statistically significant. Industrial production and the labour market
-carry the nowcasts; in 2008 they pointed down too slowly, and the exploding monetary base
-pushed the wrong way. Full tables, the robustness check to 2024 and the interpretation:
-[`R/README.md`](R/README.md).
+**Short answer.** No evidence of a difference: AutoML beats AR(1) with quarterly
+predictors, but simple penalised regressions do as well or better everywhere, and none of
+the differences between the good models are statistically significant (Diebold–Mariano
+test with Newey–West standard errors). The ranking is decided by the 8 quarters of
+2008–09. Industrial production and the labour market carry the nowcasts; in 2008 they
+pointed down too slowly. AutoML's worst nowcast (+9.4 for 2008 Q1, actual −2.3) comes from
+one extreme value of non-borrowed reserves; with indicators clipped to their training
+range AutoML improves to 2.02, though still not significantly better than AR(1). Full
+tables, the peer-review robustness checks (crisis, COVID, first-release GDP, tuning) and
+the interpretation: [`R/README.md`](R/README.md).
 
 | Outer-loop RMSE, 2000Q1–2019Q4 (80 nowcasts) | Best model | AutoML leader | AR(1) |
 |---|---|---|---|
 | Quarterly predictors (FRED-QD, 234 series) | LASSO 1.53 | 1.68 | 2.31 |
 | Monthly predictors, ragged edge (FRED-MD, 378 columns) | Elastic net 1.83 | 2.45 | 2.31 |
 | AutoML's specs re-assessed in mlr3 (monthly) | GLM (ridge) 1.97 | – | 2.31 |
+| Learners tuned in mlr3 by grid search (monthly) | Random forest 1.97 | – | 2.31 |
 
 ## Quick start
 
@@ -53,7 +58,7 @@ from source on Linux and takes 10–20 minutes. The data are already in `data/ra
 ```sh
 Rscript run_all.R            # resumes: skips results that already exist
 Rscript run_all.R --fresh    # reruns everything from scratch
-Rscript run_all.R --fresh --parallel   # same, 4 experiments at once (≥ 16 cores, 16 GB RAM)
+Rscript run_all.R --fresh --parallel   # same, 8 H2O jobs at once (~32 cores, 16 GB RAM)
 ```
 
 Or run single scripts from `R/` in RStudio, in numeric order. Settings (seed, number of
@@ -96,7 +101,9 @@ by default; if your machine has less than 8 GB of RAM, lower that first:
 │   ├── 08_run_figures.R         figures for one AutoML run
 │   ├── 09_extra_stats.R         extra statistics (crisis split, DM tests, data facts)
 │   ├── 10_proposal_figures.R    summary figures (sized for the proposal document)
-│   └── 11_interpretation.R      feature importance, ALE, Shapley values (Molnar's book)
+│   ├── 11_interpretation.R      feature importance, ALE, Shapley values (Molnar's book)
+│   ├── 12_review_checks.R       peer-review robustness checks (crisis, COVID, first release)
+│   └── 13_automl_2008q1.R       why AutoML nowcast +9.4% for 2008 Q1 (H2O)
 ├── data/
 │   ├── raw/                     FRED-MD / FRED-QD vintages, named by vintage (committed)
 │   └── fred_md_groups.csv       FRED-MD series -> 8 groups (McCracken & Ng 2016)
@@ -106,7 +113,10 @@ by default; if your machine has less than 8 GB of RAM, lower that first:
 │   ├── mlr3/                    from 05 and 06
 │   ├── automl_2024/             from 07
 │   ├── extra_stats/             from 09
+│   ├── automl_monthly_clipped/, automl_2024_clipped/, automl_2024_nocovid/
+│   │                            from 04 / 07 with "clip" or "nocovid" (peer-review checks)
 │   ├── interpretation/          from 11
+│   ├── review_checks/           from 12 and 13
 │   ├── figures/                 PNGs, in folders with the same names (+ proposal/ from 10)
 │   └── session_info.txt         R and package versions of the last full run
 ├── tests/                       check_reproducibility.R: is AutoML deterministic here?
@@ -120,8 +130,8 @@ by default; if your machine has less than 8 GB of RAM, lower that first:
    order. Every script starts with what it reads, what it writes and how to run it.
 2. **Check your setup** (~2 min): `Rscript tests/check_reproducibility.R`. It runs one
    AutoML fold twice and checks that the two runs agree and match the committed results.
-3. **Rerun everything** (optional, 20 min to 1.5 h): `Rscript run_all.R --fresh` (add
-   `--parallel` on a machine with ≥ 16 cores). Then `git status` shows which committed outputs
+3. **Rerun everything** (optional, ~20 min to 2 h): `Rscript run_all.R --fresh` (add
+   `--parallel` on a machine with many cores). Then `git status` shows which committed outputs
    changed. Expected: only the H2O model IDs (they contain a timestamp), the `minutes`
    column in `folds.csv` and `output/session_info.txt`; everything else should come out byte-identical.
 4. **Comment** in a GitHub issue, or open a pull request with suggested changes.

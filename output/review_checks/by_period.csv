@@ -1,0 +1,64 @@
+check,model,period,n,rmse,mae,dm_vs_ar
+Main run,AR(1),2000-2007,32,2.229,1.665,
+Main run,AR(1),2008-09 (financial crisis),8,4.366,3.155,
+Main run,AR(1),2010-2019,40,1.711,1.304,
+Main run,AutoML leader,2000-2007,32,1.767,1.485,1.412
+Main run,AutoML leader,2008-09 (financial crisis),8,6.115,5.233,-1.081
+Main run,AutoML leader,2010-2019,40,1.434,1.136,1.338
+Main run,Elastic net,2000-2007,32,1.84,1.515,1.291
+Main run,Elastic net,2008-09 (financial crisis),8,3.39,2.586,1.454
+Main run,Elastic net,2010-2019,40,1.307,1.054,1.826
+Main run,LASSO,2000-2007,32,1.85,1.544,1.278
+Main run,LASSO,2008-09 (financial crisis),8,3.829,2.896,1.053
+Main run,LASSO,2010-2019,40,1.368,1.117,1.454
+Main run,Mean,2000-2007,32,2.073,1.642,0.675
+Main run,Mean,2008-09 (financial crisis),8,5.859,4.724,-1.787
+Main run,Mean,2010-2019,40,1.511,1.134,1.568
+Main run,OLS on PCA factors,2000-2007,32,1.745,1.52,1.32
+Main run,OLS on PCA factors,2008-09 (financial crisis),8,3.787,3.312,0.733
+Main run,OLS on PCA factors,2010-2019,40,1.329,1.084,1.681
+Main run,Random forest,2000-2007,32,1.811,1.505,1.303
+Main run,Random forest,2008-09 (financial crisis),8,3.985,3.149,0.625
+Main run,Random forest,2010-2019,40,1.398,1.086,1.57
+Main run,Ridge,2000-2007,32,1.759,1.447,1.479
+Main run,Ridge,2008-09 (financial crisis),8,4.361,3.524,0.005
+Main run,Ridge,2010-2019,40,1.324,1.053,1.951
+Clipped to training range,AR(1),2000-2007,32,2.229,1.665,
+Clipped to training range,AR(1),2008-09 (financial crisis),8,4.366,3.155,
+Clipped to training range,AR(1),2010-2019,40,1.711,1.304,
+Clipped to training range,AutoML leader,2000-2007,32,1.745,1.478,1.473
+Clipped to training range,AutoML leader,2008-09 (financial crisis),8,4.327,3.607,0.032
+Clipped to training range,AutoML leader,2010-2019,40,1.421,1.113,1.411
+Clipped to training range,Elastic net,2000-2007,32,1.769,1.442,1.494
+Clipped to training range,Elastic net,2008-09 (financial crisis),8,3.167,2.241,1.624
+Clipped to training range,Elastic net,2010-2019,40,1.296,1.037,1.864
+Clipped to training range,LASSO,2000-2007,32,1.815,1.507,1.36
+Clipped to training range,LASSO,2008-09 (financial crisis),8,3.705,2.692,1.277
+Clipped to training range,LASSO,2010-2019,40,1.372,1.13,1.438
+Clipped to training range,Mean,2000-2007,32,2.073,1.642,0.675
+Clipped to training range,Mean,2008-09 (financial crisis),8,5.859,4.724,-1.787
+Clipped to training range,Mean,2010-2019,40,1.511,1.134,1.568
+Clipped to training range,OLS on PCA factors,2000-2007,32,1.748,1.511,1.312
+Clipped to training range,OLS on PCA factors,2008-09 (financial crisis),8,3.03,2.371,1.691
+Clipped to training range,OLS on PCA factors,2010-2019,40,1.325,1.082,1.721
+Clipped to training range,Random forest,2000-2007,32,1.811,1.505,1.303
+Clipped to training range,Random forest,2008-09 (financial crisis),8,3.985,3.149,0.625
+Clipped to training range,Random forest,2010-2019,40,1.398,1.086,1.57
+Clipped to training range,Ridge,2000-2007,32,1.75,1.434,1.498
+Clipped to training range,Ridge,2008-09 (financial crisis),8,3.332,2.535,1.693
+Clipped to training range,Ridge,2010-2019,40,1.314,1.032,2.017
+Wider alpha grid,Elastic net,2000-2007,32,1.76,1.42,1.596
+Wider alpha grid,Elastic net,2008-09 (financial crisis),8,3.269,2.506,1.536
+Wider alpha grid,Elastic net,2010-2019,40,1.309,1.066,1.817
+Tuned random forest,Random forest,2000-2007,32,1.795,1.49,1.328
+Tuned random forest,Random forest,2008-09 (financial crisis),8,3.93,3.078,0.677
+Tuned random forest,Random forest,2010-2019,40,1.367,1.065,1.731
+Forward-in-time validation,Elastic net,2000-2007,32,1.792,1.473,1.092
+Forward-in-time validation,Elastic net,2008-09 (financial crisis),8,5.211,3.8,-1.857
+Forward-in-time validation,Elastic net,2010-2019,40,1.377,1.092,1.747
+Forward-in-time validation,LASSO,2000-2007,32,1.763,1.5,1.13
+Forward-in-time validation,LASSO,2008-09 (financial crisis),8,5.261,3.946,-2.024
+Forward-in-time validation,LASSO,2010-2019,40,1.343,1.08,1.604
+Forward-in-time validation,Ridge,2000-2007,32,1.8,1.468,1.47
+Forward-in-time validation,Ridge,2008-09 (financial crisis),8,4.639,3.361,-0.978
+Forward-in-time validation,Ridge,2010-2019,40,1.351,1.071,1.977

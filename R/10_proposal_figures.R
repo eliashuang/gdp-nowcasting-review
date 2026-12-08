@@ -40,7 +40,7 @@ bar <- function(D) {
 # --- Figure 1: RMSE by model, monthly predictors --------------------------------
 S <- fread(file.path(o, "extra_stats", "model_stats.csv"))[run == "automl_monthly"][order(rmse)]
 S[model == "Mean", model := "Historical mean"][model == "AutoML leader", model := "H2O AutoML (leader)"]
-S[, grp := fcase(model %in% c("Historical mean", "AR(1)", "PCA factors"), "Benchmark",
+S[, grp := fcase(model %in% c("Historical mean", "AR(1)", "OLS on PCA factors"), "Benchmark",
                  model %in% c("Ridge", "LASSO", "Elastic net"),        "Penalised linear",
                  default = "Non-linear / AutoML")]
 S[, model := factor(model, levels = rev(model))]   # best model on top
@@ -67,7 +67,8 @@ sv("f2.png", f2, 2.8)
 # Pooled RMSE over the 80 outer test quarters. [h] = spec chosen on 1982-1999 only
 # (honest), [o] = spec chosen on 1982-2019, i.e. with the test years (optimistic).
 B <- fread(file.path(o, "mlr3", "mlr3_predictions.csv"))[
-  , .(rmse = sqrt(mean((response - truth)^2))), by = learner_id][order(rmse)]
+  !grepl("tuned", learner_id)                      # the proposal shows the frozen AutoML specs only
+][, .(rmse = sqrt(mean((response - truth)^2))), by = learner_id][order(rmse)]
 print(B)
 B[, grp := fcase(grepl("1982-99", learner_id),   "Specification chosen on 1982-1999 (honest)",
                  grepl("1982-2019", learner_id), "Specification chosen on 1982-2019 (optimistic)",

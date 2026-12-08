@@ -1,0 +1,5 @@
+check,value
+"refit vs 04 nowcasts, max abs difference: Elastic net",4.88e-15
+"refit vs 04 nowcasts, max abs difference: Random forest",4.88e-15
+"first release vs revised target, RMSE over the 80 quarters",1.47
+first-release growth 2008 Q1 (BEA advance estimate: +0.6),0.596

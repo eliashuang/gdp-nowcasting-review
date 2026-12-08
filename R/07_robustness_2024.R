@@ -12,9 +12,16 @@
 # Writes  output/automl_2024/
 #           predictions.csv, folds.csv  as in 04_automl_monthly.R
 #           summary_by_period.csv       RMSE, MAE and DM t vs AR(1) per model for
-#                                       2000-2024, without 2020-21 (COVID),
-#                                       2000-2019, 2020-21 and 2022-2024
-# Run     Rscript R/07_robustness_2024.R   (~20 min on 4 H2O threads); resumable
+#                                       2000-2024, without 2020-21 (COVID), 2000-2019,
+#                                       2000-2007, 2008-09 (financial crisis),
+#                                       2010-2019, 2020-21 (COVID) and 2022-2024
+# Run     Rscript R/07_robustness_2024.R   (~16 min on 4 H2O threads); resumable
+#         Robustness modes for COVID and the crisis (peer review, question 3):
+#         Rscript R/07_robustness_2024.R nocovid   the COVID years (covid_quarters in
+#           00_config.R) are left out of every training window; only the test years
+#           after them (2022-2024) change -> output/automl_2024_nocovid/
+#         Rscript R/07_robustness_2024.R clip      every indicator of the test quarters
+#           clipped to its training range, as in 04 "clip" -> output/automl_2024_clipped/
 
 suppressPackageStartupMessages({
   library(h2o); library(glmnet); library(data.table)
@@ -24,9 +31,12 @@ source(here::here("R", "00_helpers.R"))   # shared functions
 source(here::here("R", "01_features_quarterly.R"))
 source(here::here("R", "02_features_monthly.R"))
 
-out_dir <- here::here("output", "automl_2024")
+mode    <- intersect(commandArgs(trailingOnly = TRUE), c("nocovid", "clip"))[1]   # NA = main run
+out_dir <- here::here("output", switch(if (is.na(mode)) "main" else mode,
+                                       main = "automl_2024", nocovid = "automl_2024_nocovid",
+                                       clip = "automl_2024_clipped"))
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-test_years <- 2000:2024
+test_years <- if (identical(mode, "nocovid")) (max(covid_quarters) + 1):2024 else 2000:2024
 lag_k1 <- c(lag_k1, "TWEXAFEGSMTHx", "VIXCLSx")   # successors of TWEXMMTH and VXOCLSx
 
 df   <- nowcast_features_monthly(here::here("data", "raw", "FRED-MD-2026-10.csv"),
@@ -43,8 +53,10 @@ done <- resume_folds(pred_file, fold_file)   # finished test years are skipped
 for (Y in setdiff(test_years, done)) {
   t0  <- Sys.time()
   itr <- which(year < Y); ite <- which(year == Y)
+  if (identical(mode, "nocovid")) itr <- setdiff(itr, which(year %in% covid_quarters))
   tr  <- df[itr, ]; te <- df[ite, ]
   fid <- blocked_folds(nrow(tr), inner_k)
+  if (identical(mode, "clip")) te[xs] <- clip_to_train(tr[xs], te[xs])
 
   # --- baselines ---
   p_mean <- rep(mean(tr$y), length(ite))
@@ -65,7 +77,7 @@ for (Y in setdiff(test_years, done)) {
   aml <- h2o.automl(x = xs, y = "y", training_frame = trh, fold_column = "fold",
                     max_models = max_models, exclude_algos = exclude_algos,
                     sort_metric = "RMSE", seed = seed,
-                    project_name = paste0("nowcast_ext_", Y))
+                    project_name = paste0("nowcast_ext_", if (!is.na(mode)) paste0(mode, "_"), Y))
   lb     <- as.data.frame(aml@leaderboard)
   leader <- aml@leader
   p_aml  <- as.vector(h2o.predict(leader, teh)$predict)
@@ -75,7 +87,7 @@ for (Y in setdiff(test_years, done)) {
 
   fwrite(data.table(
     quarter = te$quarter, test_year = Y, actual = te$y,
-    Mean = p_mean, `AR(1)` = p_ar, `PCA factors` = pca$pred,
+    Mean = p_mean, `AR(1)` = p_ar, `OLS on PCA factors` = pca$pred,
     Ridge = as.vector(predict(ridge, Xte, s = "lambda.min")),
     LASSO = as.vector(predict(lasso, Xte, s = "lambda.min")),
     `Elastic net` = as.vector(predict(enet, Xte, s = "lambda.min")),
@@ -99,7 +111,9 @@ models <- setdiff(names(P), c("quarter", "test_year", "actual", "AutoML best sin
 E <- P[, lapply(.SD, function(p) p - actual), .SDcols = models]
 yr <- P$test_year
 periods <- list(`2000-2024` = yr > 0, `without 2020-21` = !yr %in% 2020:2021, `2000-2019` = yr <= 2019,
+                `2000-2007` = yr <= 2007, `2008-09` = yr %in% 2008:2009, `2010-2019` = yr %in% 2010:2019,
                 `2020-21` = yr %in% 2020:2021, `2022-2024` = yr >= 2022)
+periods <- if (identical(mode, "nocovid")) periods["2022-2024"] else periods   # its only test years
 summ <- rbindlist(lapply(names(periods), function(p) { i <- periods[[p]]
   data.table(period = p, n = sum(i), model = models,
              rmse = sapply(E, function(e) rmse(e[i])), mae = sapply(E, function(e) mean(abs(e[i]))),

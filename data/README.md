@@ -30,7 +30,7 @@ Raw data lives in `data/raw/` and is committed, so the scripts run from a fresh 
 
 ## Files in `data/raw/`
 
-All four come from the St. Louis Fed page above (downloaded 2026-11-24).
+The four FRED files come from the St. Louis Fed page above (downloaded 2026-11-24).
 
 | File | Vintage | Used by |
 |---|---|---|
@@ -38,6 +38,15 @@ All four come from the St. Louis Fed page above (downloaded 2026-11-24).
 | `FRED-QD-2020-02.csv` | 2020-02 (`FRED-QD_2020m02.csv`) | main analysis |
 | `FRED-MD-2026-10.csv` | 2026-10 | robustness check, `07_robustness_2024.R` |
 | `FRED-QD-2026-10.csv` | 2026-10 | robustness check, `07_robustness_2024.R` |
+| `routput_first_second_third.xlsx` | first, second, third and most recent estimate of every quarter (file updated 2026-11-25) | first-release target, `12_review_checks.R` |
+
+`routput_first_second_third.xlsx` is real GNP/GDP growth (variable ROUTPUT) from the
+[Real-Time Data Set for Macroeconomists](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/routput)
+of the Federal Reserve Bank of Philadelphia, downloaded 2026-12-08 (free to use with
+citation). Growth there is the compounded annual rate 100 · ((X_t / X_t-1)^4 − 1);
+`12_review_checks.R` converts it to our target's scale with 100 · log(1 + g / 100). Its
+"most recent" column matches the 2026-10 FRED-QD target to within 0.005 points over
+1982–2024, the sample we use (the file is a month newer, so later quarters can differ).
 
 The GDP target from this FRED-QD file differs by up to 1.46 percentage points from the one
 behind results committed before 2026-11-24, so those results are not reproduced by it.

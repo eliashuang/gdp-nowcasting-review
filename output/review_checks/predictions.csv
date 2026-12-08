@@ -1,0 +1,561 @@
+check,model,quarter,test_year,actual,pred
+Main run (refit),Elastic net,2000 Q1,2000,1.4444294949314,5.352627
+Main run (refit),Elastic net,2000 Q2,2000,7.25840301833145,4.693334
+Main run (refit),Elastic net,2000 Q3,2000,0.533864715769994,2.979024
+Main run (refit),Elastic net,2000 Q4,2000,2.48383060248543,2.906693
+Main run (refit),Random forest,2000 Q1,2000,1.4444294949314,3.967985
+Main run (refit),Random forest,2000 Q2,2000,7.25840301833145,4.418218
+Main run (refit),Random forest,2000 Q3,2000,0.533864715769994,2.867176
+Main run (refit),Random forest,2000 Q4,2000,2.48383060248543,3.205902
+Wider alpha grid,Elastic net,2000 Q1,2000,1.4444294949314,5.352627
+Wider alpha grid,Elastic net,2000 Q2,2000,7.25840301833145,4.693334
+Wider alpha grid,Elastic net,2000 Q3,2000,0.533864715769994,2.979024
+Wider alpha grid,Elastic net,2000 Q4,2000,2.48383060248543,2.906693
+Tuned random forest,Random forest,2000 Q1,2000,1.4444294949314,4.013821
+Tuned random forest,Random forest,2000 Q2,2000,7.25840301833145,4.468901
+Tuned random forest,Random forest,2000 Q3,2000,0.533864715769994,2.851242
+Tuned random forest,Random forest,2000 Q4,2000,2.48383060248543,3.197018
+Forward-in-time validation,Ridge,2000 Q1,2000,1.4444294949314,4.055824
+Forward-in-time validation,Ridge,2000 Q2,2000,7.25840301833145,4.211122
+Forward-in-time validation,Ridge,2000 Q3,2000,0.533864715769994,2.863912
+Forward-in-time validation,Ridge,2000 Q4,2000,2.48383060248543,2.733452
+Forward-in-time validation,LASSO,2000 Q1,2000,1.4444294949314,3.161816
+Forward-in-time validation,LASSO,2000 Q2,2000,7.25840301833145,5.138039
+Forward-in-time validation,LASSO,2000 Q3,2000,0.533864715769994,-0.91309
+Forward-in-time validation,LASSO,2000 Q4,2000,2.48383060248543,1.739871
+Forward-in-time validation,Elastic net,2000 Q1,2000,1.4444294949314,3.10145
+Forward-in-time validation,Elastic net,2000 Q2,2000,7.25840301833145,5.338076
+Forward-in-time validation,Elastic net,2000 Q3,2000,0.533864715769994,-0.679387
+Forward-in-time validation,Elastic net,2000 Q4,2000,2.48383060248543,1.699246
+Main run (refit),Elastic net,2001 Q1,2001,-1.14234024328113,1.404988
+Main run (refit),Elastic net,2001 Q2,2001,2.33141556747469,2.713111
+Main run (refit),Elastic net,2001 Q3,2001,-1.6636070676725,2.16078
+Main run (refit),Elastic net,2001 Q4,2001,1.08800445641606,0.777608
+Main run (refit),Random forest,2001 Q1,2001,-1.14234024328113,2.278299
+Main run (refit),Random forest,2001 Q2,2001,2.33141556747469,2.022609
+Main run (refit),Random forest,2001 Q3,2001,-1.6636070676725,1.543014
+Main run (refit),Random forest,2001 Q4,2001,1.08800445641606,0.952875
+Wider alpha grid,Elastic net,2001 Q1,2001,-1.14234024328113,1.404988
+Wider alpha grid,Elastic net,2001 Q2,2001,2.33141556747469,2.713111
+Wider alpha grid,Elastic net,2001 Q3,2001,-1.6636070676725,2.16078
+Wider alpha grid,Elastic net,2001 Q4,2001,1.08800445641606,0.777608
+Tuned random forest,Random forest,2001 Q1,2001,-1.14234024328113,2.199132
+Tuned random forest,Random forest,2001 Q2,2001,2.33141556747469,2.013052
+Tuned random forest,Random forest,2001 Q3,2001,-1.6636070676725,1.446344
+Tuned random forest,Random forest,2001 Q4,2001,1.08800445641606,0.957677
+Forward-in-time validation,Ridge,2001 Q1,2001,-1.14234024328113,2.379493
+Forward-in-time validation,Ridge,2001 Q2,2001,2.33141556747469,2.373887
+Forward-in-time validation,Ridge,2001 Q3,2001,-1.6636070676725,2.056389
+Forward-in-time validation,Ridge,2001 Q4,2001,1.08800445641606,0.874239
+Forward-in-time validation,LASSO,2001 Q1,2001,-1.14234024328113,0.701005
+Forward-in-time validation,LASSO,2001 Q2,2001,2.33141556747469,3.329089
+Forward-in-time validation,LASSO,2001 Q3,2001,-1.6636070676725,2.080202
+Forward-in-time validation,LASSO,2001 Q4,2001,1.08800445641606,-0.222369
+Forward-in-time validation,Elastic net,2001 Q1,2001,-1.14234024328113,2.191679
+Forward-in-time validation,Elastic net,2001 Q2,2001,2.33141556747469,2.374142
+Forward-in-time validation,Elastic net,2001 Q3,2001,-1.6636070676725,1.999867
+Forward-in-time validation,Elastic net,2001 Q4,2001,1.08800445641606,1.766266
+Main run (refit),Elastic net,2002 Q1,2002,3.48284995626642,2.966233
+Main run (refit),Elastic net,2002 Q2,2002,2.41562140642984,3.417875
+Main run (refit),Elastic net,2002 Q3,2002,1.77434413493387,2.533375
+Main run (refit),Elastic net,2002 Q4,2002,0.618811639215267,2.557622
+Main run (refit),Random forest,2002 Q1,2002,3.48284995626642,2.62969
+Main run (refit),Random forest,2002 Q2,2002,2.41562140642984,2.060399
+Main run (refit),Random forest,2002 Q3,2002,1.77434413493387,2.038066
+Main run (refit),Random forest,2002 Q4,2002,0.618811639215267,2.152188
+Wider alpha grid,Elastic net,2002 Q1,2002,3.48284995626642,2.953403
+Wider alpha grid,Elastic net,2002 Q2,2002,2.41562140642984,3.280043
+Wider alpha grid,Elastic net,2002 Q3,2002,1.77434413493387,2.070299
+Wider alpha grid,Elastic net,2002 Q4,2002,0.618811639215267,2.406197
+Tuned random forest,Random forest,2002 Q1,2002,3.48284995626642,3.049826
+Tuned random forest,Random forest,2002 Q2,2002,2.41562140642984,1.829385
+Tuned random forest,Random forest,2002 Q3,2002,1.77434413493387,1.86799
+Tuned random forest,Random forest,2002 Q4,2002,0.618811639215267,2.227422
+Forward-in-time validation,Ridge,2002 Q1,2002,3.48284995626642,2.972168
+Forward-in-time validation,Ridge,2002 Q2,2002,2.41562140642984,3.267207
+Forward-in-time validation,Ridge,2002 Q3,2002,1.77434413493387,3.070334
+Forward-in-time validation,Ridge,2002 Q4,2002,0.618811639215267,2.638026
+Forward-in-time validation,LASSO,2002 Q1,2002,3.48284995626642,3.273145
+Forward-in-time validation,LASSO,2002 Q2,2002,2.41562140642984,4.187022
+Forward-in-time validation,LASSO,2002 Q3,2002,1.77434413493387,1.239095
+Forward-in-time validation,LASSO,2002 Q4,2002,0.618811639215267,2.03607
+Forward-in-time validation,Elastic net,2002 Q1,2002,3.48284995626642,3.260758
+Forward-in-time validation,Elastic net,2002 Q2,2002,2.41562140642984,4.180733
+Forward-in-time validation,Elastic net,2002 Q3,2002,1.77434413493387,1.248695
+Forward-in-time validation,Elastic net,2002 Q4,2002,0.618811639215267,2.022996
+Main run (refit),Elastic net,2003 Q1,2003,2.21293431391487,3.119249
+Main run (refit),Elastic net,2003 Q2,2003,3.42632267207321,1.464047
+Main run (refit),Elastic net,2003 Q3,2003,6.73580420813309,4.032681
+Main run (refit),Elastic net,2003 Q4,2003,4.56650253872937,3.623061
+Main run (refit),Random forest,2003 Q1,2003,2.21293431391487,4.223007
+Main run (refit),Random forest,2003 Q2,2003,3.42632267207321,1.450737
+Main run (refit),Random forest,2003 Q3,2003,6.73580420813309,2.760019
+Main run (refit),Random forest,2003 Q4,2003,4.56650253872937,3.274923
+Wider alpha grid,Elastic net,2003 Q1,2003,2.21293431391487,3.119249
+Wider alpha grid,Elastic net,2003 Q2,2003,3.42632267207321,1.464047
+Wider alpha grid,Elastic net,2003 Q3,2003,6.73580420813309,4.032681
+Wider alpha grid,Elastic net,2003 Q4,2003,4.56650253872937,3.623061
+Tuned random forest,Random forest,2003 Q1,2003,2.21293431391487,4.437344
+Tuned random forest,Random forest,2003 Q2,2003,3.42632267207321,1.515485
+Tuned random forest,Random forest,2003 Q3,2003,6.73580420813309,2.827432
+Tuned random forest,Random forest,2003 Q4,2003,4.56650253872937,3.145942
+Forward-in-time validation,Ridge,2003 Q1,2003,2.21293431391487,3.276763
+Forward-in-time validation,Ridge,2003 Q2,2003,3.42632267207321,1.892848
+Forward-in-time validation,Ridge,2003 Q3,2003,6.73580420813309,3.687875
+Forward-in-time validation,Ridge,2003 Q4,2003,4.56650253872937,3.517566
+Forward-in-time validation,LASSO,2003 Q1,2003,2.21293431391487,2.93284
+Forward-in-time validation,LASSO,2003 Q2,2003,3.42632267207321,0.759957
+Forward-in-time validation,LASSO,2003 Q3,2003,6.73580420813309,4.002556
+Forward-in-time validation,LASSO,2003 Q4,2003,4.56650253872937,3.217247
+Forward-in-time validation,Elastic net,2003 Q1,2003,2.21293431391487,2.925163
+Forward-in-time validation,Elastic net,2003 Q2,2003,3.42632267207321,0.820683
+Forward-in-time validation,Elastic net,2003 Q3,2003,6.73580420813309,4.029907
+Forward-in-time validation,Elastic net,2003 Q4,2003,4.56650253872937,3.236566
+Main run (refit),Elastic net,2004 Q1,2004,2.12931171895647,3.342682
+Main run (refit),Elastic net,2004 Q2,2004,3.03674892488814,5.017254
+Main run (refit),Elastic net,2004 Q3,2004,3.76355113363758,4.601839
+Main run (refit),Elastic net,2004 Q4,2004,3.98676243195197,5.150552
+Main run (refit),Random forest,2004 Q1,2004,2.12931171895647,2.981557
+Main run (refit),Random forest,2004 Q2,2004,3.03674892488814,4.494738
+Main run (refit),Random forest,2004 Q3,2004,3.76355113363758,4.861286
+Main run (refit),Random forest,2004 Q4,2004,3.98676243195197,5.372955
+Wider alpha grid,Elastic net,2004 Q1,2004,2.12931171895647,3.342682
+Wider alpha grid,Elastic net,2004 Q2,2004,3.03674892488814,5.017254
+Wider alpha grid,Elastic net,2004 Q3,2004,3.76355113363758,4.601839
+Wider alpha grid,Elastic net,2004 Q4,2004,3.98676243195197,5.150552
+Tuned random forest,Random forest,2004 Q1,2004,2.12931171895647,2.986697
+Tuned random forest,Random forest,2004 Q2,2004,3.03674892488814,4.518181
+Tuned random forest,Random forest,2004 Q3,2004,3.76355113363758,4.768665
+Tuned random forest,Random forest,2004 Q4,2004,3.98676243195197,5.419771
+Forward-in-time validation,Ridge,2004 Q1,2004,2.12931171895647,3.854625
+Forward-in-time validation,Ridge,2004 Q2,2004,3.03674892488814,5.288845
+Forward-in-time validation,Ridge,2004 Q3,2004,3.76355113363758,4.248578
+Forward-in-time validation,Ridge,2004 Q4,2004,3.98676243195197,4.537827
+Forward-in-time validation,LASSO,2004 Q1,2004,2.12931171895647,3.168727
+Forward-in-time validation,LASSO,2004 Q2,2004,3.03674892488814,5.299685
+Forward-in-time validation,LASSO,2004 Q3,2004,3.76355113363758,4.737176
+Forward-in-time validation,LASSO,2004 Q4,2004,3.98676243195197,5.257016
+Forward-in-time validation,Elastic net,2004 Q1,2004,2.12931171895647,3.152389
+Forward-in-time validation,Elastic net,2004 Q2,2004,3.03674892488814,5.587367
+Forward-in-time validation,Elastic net,2004 Q3,2004,3.76355113363758,4.770532
+Forward-in-time validation,Elastic net,2004 Q4,2004,3.98676243195197,5.312258
+Main run (refit),Elastic net,2005 Q1,2005,4.40352614932849,3.26665
+Main run (refit),Elastic net,2005 Q2,2005,1.84199753676353,2.524119
+Main run (refit),Elastic net,2005 Q3,2005,3.54953966554632,3.652346
+Main run (refit),Elastic net,2005 Q4,2005,2.51791099893381,0.621069
+Main run (refit),Random forest,2005 Q1,2005,4.40352614932849,3.756422
+Main run (refit),Random forest,2005 Q2,2005,1.84199753676353,3.261431
+Main run (refit),Random forest,2005 Q3,2005,3.54953966554632,3.329828
+Main run (refit),Random forest,2005 Q4,2005,2.51791099893381,4.69449
+Wider alpha grid,Elastic net,2005 Q1,2005,4.40352614932849,3.301787
+Wider alpha grid,Elastic net,2005 Q2,2005,1.84199753676353,3.299541
+Wider alpha grid,Elastic net,2005 Q3,2005,3.54953966554632,3.547735
+Wider alpha grid,Elastic net,2005 Q4,2005,2.51791099893381,2.782021
+Tuned random forest,Random forest,2005 Q1,2005,4.40352614932849,3.893093
+Tuned random forest,Random forest,2005 Q2,2005,1.84199753676353,3.411028
+Tuned random forest,Random forest,2005 Q3,2005,3.54953966554632,3.25276
+Tuned random forest,Random forest,2005 Q4,2005,2.51791099893381,4.772939
+Forward-in-time validation,Ridge,2005 Q1,2005,4.40352614932849,3.526951
+Forward-in-time validation,Ridge,2005 Q2,2005,1.84199753676353,3.744525
+Forward-in-time validation,Ridge,2005 Q3,2005,3.54953966554632,3.849899
+Forward-in-time validation,Ridge,2005 Q4,2005,2.51791099893381,3.496706
+Forward-in-time validation,LASSO,2005 Q1,2005,4.40352614932849,3.672032
+Forward-in-time validation,LASSO,2005 Q2,2005,1.84199753676353,2.056218
+Forward-in-time validation,LASSO,2005 Q3,2005,3.54953966554632,3.543391
+Forward-in-time validation,LASSO,2005 Q4,2005,2.51791099893381,-1.278921
+Forward-in-time validation,Elastic net,2005 Q1,2005,4.40352614932849,2.072331
+Forward-in-time validation,Elastic net,2005 Q2,2005,1.84199753676353,1.987382
+Forward-in-time validation,Elastic net,2005 Q3,2005,3.54953966554632,3.617836
+Forward-in-time validation,Elastic net,2005 Q4,2005,2.51791099893381,-0.275764
+Main run (refit),Elastic net,2006 Q1,2006,5.28606601094381,4.418637
+Main run (refit),Elastic net,2006 Q2,2006,0.933708345701945,3.232576
+Main run (refit),Elastic net,2006 Q3,2006,0.618053434600085,2.361043
+Main run (refit),Elastic net,2006 Q4,2006,3.39302933276855,3.320227
+Main run (refit),Random forest,2006 Q1,2006,5.28606601094381,3.662937
+Main run (refit),Random forest,2006 Q2,2006,0.933708345701945,3.306387
+Main run (refit),Random forest,2006 Q3,2006,0.618053434600085,2.442912
+Main run (refit),Random forest,2006 Q4,2006,3.39302933276855,2.317222
+Wider alpha grid,Elastic net,2006 Q1,2006,5.28606601094381,4.551526
+Wider alpha grid,Elastic net,2006 Q2,2006,0.933708345701945,3.225073
+Wider alpha grid,Elastic net,2006 Q3,2006,0.618053434600085,2.447952
+Wider alpha grid,Elastic net,2006 Q4,2006,3.39302933276855,3.323145
+Tuned random forest,Random forest,2006 Q1,2006,5.28606601094381,3.662937
+Tuned random forest,Random forest,2006 Q2,2006,0.933708345701945,3.306387
+Tuned random forest,Random forest,2006 Q3,2006,0.618053434600085,2.442912
+Tuned random forest,Random forest,2006 Q4,2006,3.39302933276855,2.317222
+Forward-in-time validation,Ridge,2006 Q1,2006,5.28606601094381,4.426822
+Forward-in-time validation,Ridge,2006 Q2,2006,0.933708345701945,3.787089
+Forward-in-time validation,Ridge,2006 Q3,2006,0.618053434600085,2.923882
+Forward-in-time validation,Ridge,2006 Q4,2006,3.39302933276855,3.192063
+Forward-in-time validation,LASSO,2006 Q1,2006,5.28606601094381,3.796958
+Forward-in-time validation,LASSO,2006 Q2,2006,0.933708345701945,3.736602
+Forward-in-time validation,LASSO,2006 Q3,2006,0.618053434600085,2.836287
+Forward-in-time validation,LASSO,2006 Q4,2006,3.39302933276855,2.408768
+Forward-in-time validation,Elastic net,2006 Q1,2006,5.28606601094381,4.44845
+Forward-in-time validation,Elastic net,2006 Q2,2006,0.933708345701945,3.079193
+Forward-in-time validation,Elastic net,2006 Q3,2006,0.618053434600085,2.340525
+Forward-in-time validation,Elastic net,2006 Q4,2006,3.39302933276855,3.511588
+Main run (refit),Elastic net,2007 Q1,2007,0.940865026316118,4.352621
+Main run (refit),Elastic net,2007 Q2,2007,2.28495090582967,4.487897
+Main run (refit),Elastic net,2007 Q3,2007,2.16720372683668,2.480011
+Main run (refit),Elastic net,2007 Q4,2007,2.42400802530156,1.016502
+Main run (refit),Random forest,2007 Q1,2007,0.940865026316118,2.977278
+Main run (refit),Random forest,2007 Q2,2007,2.28495090582967,4.169114
+Main run (refit),Random forest,2007 Q3,2007,2.16720372683668,2.247315
+Main run (refit),Random forest,2007 Q4,2007,2.42400802530156,2.182591
+Wider alpha grid,Elastic net,2007 Q1,2007,0.940865026316118,3.559011
+Wider alpha grid,Elastic net,2007 Q2,2007,2.28495090582967,4.322316
+Wider alpha grid,Elastic net,2007 Q3,2007,2.16720372683668,2.369164
+Wider alpha grid,Elastic net,2007 Q4,2007,2.42400802530156,1.170818
+Tuned random forest,Random forest,2007 Q1,2007,0.940865026316118,2.822155
+Tuned random forest,Random forest,2007 Q2,2007,2.28495090582967,3.878889
+Tuned random forest,Random forest,2007 Q3,2007,2.16720372683668,2.077832
+Tuned random forest,Random forest,2007 Q4,2007,2.42400802530156,2.075445
+Forward-in-time validation,Ridge,2007 Q1,2007,0.940865026316118,3.181323
+Forward-in-time validation,Ridge,2007 Q2,2007,2.28495090582967,3.241143
+Forward-in-time validation,Ridge,2007 Q3,2007,2.16720372683668,3.05143
+Forward-in-time validation,Ridge,2007 Q4,2007,2.42400802530156,2.916913
+Forward-in-time validation,LASSO,2007 Q1,2007,0.940865026316118,3.078855
+Forward-in-time validation,LASSO,2007 Q2,2007,2.28495090582967,3.357172
+Forward-in-time validation,LASSO,2007 Q3,2007,2.16720372683668,3.153063
+Forward-in-time validation,LASSO,2007 Q4,2007,2.42400802530156,3.114357
+Forward-in-time validation,Elastic net,2007 Q1,2007,0.940865026316118,4.079073
+Forward-in-time validation,Elastic net,2007 Q2,2007,2.28495090582967,4.429941
+Forward-in-time validation,Elastic net,2007 Q3,2007,2.16720372683668,2.342371
+Forward-in-time validation,Elastic net,2007 Q4,2007,2.42400802530156,1.374336
+Main run (refit),Elastic net,2008 Q1,2008,-2.30543039816169,1.45259
+Main run (refit),Elastic net,2008 Q2,2008,2.06023357094765,1.495138
+Main run (refit),Elastic net,2008 Q3,2008,-2.17130491971744,-0.393736
+Main run (refit),Elastic net,2008 Q4,2008,-8.75025968391583,-1.208677
+Main run (refit),Random forest,2008 Q1,2008,-2.30543039816169,1.729332
+Main run (refit),Random forest,2008 Q2,2008,2.06023357094765,1.110629
+Main run (refit),Random forest,2008 Q3,2008,-2.17130491971744,0.141901
+Main run (refit),Random forest,2008 Q4,2008,-8.75025968391583,-0.221475
+Wider alpha grid,Elastic net,2008 Q1,2008,-2.30543039816169,1.20047
+Wider alpha grid,Elastic net,2008 Q2,2008,2.06023357094765,1.361554
+Wider alpha grid,Elastic net,2008 Q3,2008,-2.17130491971744,-0.697607
+Wider alpha grid,Elastic net,2008 Q4,2008,-8.75025968391583,-1.428521
+Tuned random forest,Random forest,2008 Q1,2008,-2.30543039816169,1.814338
+Tuned random forest,Random forest,2008 Q2,2008,2.06023357094765,1.310255
+Tuned random forest,Random forest,2008 Q3,2008,-2.17130491971744,0.48449
+Tuned random forest,Random forest,2008 Q4,2008,-8.75025968391583,-0.542558
+Forward-in-time validation,Ridge,2008 Q1,2008,-2.30543039816169,2.203091
+Forward-in-time validation,Ridge,2008 Q2,2008,2.06023357094765,2.191267
+Forward-in-time validation,Ridge,2008 Q3,2008,-2.17130491971744,2.444346
+Forward-in-time validation,Ridge,2008 Q4,2008,-8.75025968391583,2.044698
+Forward-in-time validation,LASSO,2008 Q1,2008,-2.30543039816169,3.176052
+Forward-in-time validation,LASSO,2008 Q2,2008,2.06023357094765,3.176052
+Forward-in-time validation,LASSO,2008 Q3,2008,-2.17130491971744,3.176052
+Forward-in-time validation,LASSO,2008 Q4,2008,-8.75025968391583,3.176052
+Forward-in-time validation,Elastic net,2008 Q1,2008,-2.30543039816169,3.100401
+Forward-in-time validation,Elastic net,2008 Q2,2008,2.06023357094765,3.053717
+Forward-in-time validation,Elastic net,2008 Q3,2008,-2.17130491971744,3.043578
+Forward-in-time validation,Elastic net,2008 Q4,2008,-8.75025968391583,3.204293
+Main run (refit),Elastic net,2009 Q1,2009,-4.51617935555078,-5.912453
+Main run (refit),Elastic net,2009 Q2,2009,-0.576374056368678,-2.271294
+Main run (refit),Elastic net,2009 Q3,2009,1.45379928402889,1.881477
+Main run (refit),Elastic net,2009 Q4,2009,4.36958270688166,0.843139
+Main run (refit),Random forest,2009 Q1,2009,-4.51617935555078,-3.257608
+Main run (refit),Random forest,2009 Q2,2009,-0.576374056368678,-2.754064
+Main run (refit),Random forest,2009 Q3,2009,1.45379928402889,0.472957
+Main run (refit),Random forest,2009 Q4,2009,4.36958270688166,-0.579558
+Wider alpha grid,Elastic net,2009 Q1,2009,-4.51617935555078,-5.99244
+Wider alpha grid,Elastic net,2009 Q2,2009,-0.576374056368678,-2.70787
+Wider alpha grid,Elastic net,2009 Q3,2009,1.45379928402889,1.199696
+Wider alpha grid,Elastic net,2009 Q4,2009,4.36958270688166,1.181488
+Tuned random forest,Random forest,2009 Q1,2009,-4.51617935555078,-3.450556
+Tuned random forest,Random forest,2009 Q2,2009,-0.576374056368678,-2.76423
+Tuned random forest,Random forest,2009 Q3,2009,1.45379928402889,0.843386
+Tuned random forest,Random forest,2009 Q4,2009,4.36958270688166,-0.660277
+Forward-in-time validation,Ridge,2009 Q1,2009,-4.51617935555078,-3.401103
+Forward-in-time validation,Ridge,2009 Q2,2009,-0.576374056368678,-2.069877
+Forward-in-time validation,Ridge,2009 Q3,2009,1.45379928402889,0.212679
+Forward-in-time validation,Ridge,2009 Q4,2009,4.36958270688166,1.379108
+Forward-in-time validation,LASSO,2009 Q1,2009,-4.51617935555078,-5.959032
+Forward-in-time validation,LASSO,2009 Q2,2009,-0.576374056368678,-1.665716
+Forward-in-time validation,LASSO,2009 Q3,2009,1.45379928402889,2.872777
+Forward-in-time validation,LASSO,2009 Q4,2009,4.36958270688166,0.624383
+Forward-in-time validation,Elastic net,2009 Q1,2009,-4.51617935555078,-5.54501
+Forward-in-time validation,Elastic net,2009 Q2,2009,-0.576374056368678,-1.89449
+Forward-in-time validation,Elastic net,2009 Q3,2009,1.45379928402889,2.264712
+Forward-in-time validation,Elastic net,2009 Q4,2009,4.36958270688166,0.696079
+Main run (refit),Elastic net,2010 Q1,2010,1.53616542380135,2.738492
+Main run (refit),Elastic net,2010 Q2,2010,3.67121428790753,3.427156
+Main run (refit),Elastic net,2010 Q3,2010,2.93802861516355,2.495465
+Main run (refit),Elastic net,2010 Q4,2010,2.00258882005073,3.529544
+Main run (refit),Random forest,2010 Q1,2010,1.53616542380135,3.052857
+Main run (refit),Random forest,2010 Q2,2010,3.67121428790753,2.790989
+Main run (refit),Random forest,2010 Q3,2010,2.93802861516355,2.069059
+Main run (refit),Random forest,2010 Q4,2010,2.00258882005073,2.033337
+Wider alpha grid,Elastic net,2010 Q1,2010,1.53616542380135,2.187406
+Wider alpha grid,Elastic net,2010 Q2,2010,3.67121428790753,2.90498
+Wider alpha grid,Elastic net,2010 Q3,2010,2.93802861516355,2.422485
+Wider alpha grid,Elastic net,2010 Q4,2010,2.00258882005073,3.009453
+Tuned random forest,Random forest,2010 Q1,2010,1.53616542380135,2.430021
+Tuned random forest,Random forest,2010 Q2,2010,3.67121428790753,2.472642
+Tuned random forest,Random forest,2010 Q3,2010,2.93802861516355,1.923326
+Tuned random forest,Random forest,2010 Q4,2010,2.00258882005073,1.885964
+Forward-in-time validation,Ridge,2010 Q1,2010,1.53616542380135,2.255545
+Forward-in-time validation,Ridge,2010 Q2,2010,3.67121428790753,2.365242
+Forward-in-time validation,Ridge,2010 Q3,2010,2.93802861516355,2.043002
+Forward-in-time validation,Ridge,2010 Q4,2010,2.00258882005073,2.213027
+Forward-in-time validation,LASSO,2010 Q1,2010,1.53616542380135,3.678007
+Forward-in-time validation,LASSO,2010 Q2,2010,3.67121428790753,4.139259
+Forward-in-time validation,LASSO,2010 Q3,2010,2.93802861516355,2.45457
+Forward-in-time validation,LASSO,2010 Q4,2010,2.00258882005073,3.754452
+Forward-in-time validation,Elastic net,2010 Q1,2010,1.53616542380135,3.296476
+Forward-in-time validation,Elastic net,2010 Q2,2010,3.67121428790753,3.927363
+Forward-in-time validation,Elastic net,2010 Q3,2010,2.93802861516355,2.604931
+Forward-in-time validation,Elastic net,2010 Q4,2010,2.00258882005073,3.460455
+Main run (refit),Elastic net,2011 Q1,2011,-0.962923105975477,2.178575
+Main run (refit),Elastic net,2011 Q2,2011,2.84971804139786,1.273956
+Main run (refit),Elastic net,2011 Q3,2011,-0.111130085734601,2.868527
+Main run (refit),Elastic net,2011 Q4,2011,4.61046706118751,4.06419
+Main run (refit),Random forest,2011 Q1,2011,-0.962923105975477,2.437408
+Main run (refit),Random forest,2011 Q2,2011,2.84971804139786,1.985045
+Main run (refit),Random forest,2011 Q3,2011,-0.111130085734601,3.136739
+Main run (refit),Random forest,2011 Q4,2011,4.61046706118751,3.144432
+Wider alpha grid,Elastic net,2011 Q1,2011,-0.962923105975477,1.835994
+Wider alpha grid,Elastic net,2011 Q2,2011,2.84971804139786,0.579028
+Wider alpha grid,Elastic net,2011 Q3,2011,-0.111130085734601,3.011215
+Wider alpha grid,Elastic net,2011 Q4,2011,4.61046706118751,3.954763
+Tuned random forest,Random forest,2011 Q1,2011,-0.962923105975477,2.446224
+Tuned random forest,Random forest,2011 Q2,2011,2.84971804139786,1.818995
+Tuned random forest,Random forest,2011 Q3,2011,-0.111130085734601,3.156767
+Tuned random forest,Random forest,2011 Q4,2011,4.61046706118751,3.124949
+Forward-in-time validation,Ridge,2011 Q1,2011,-0.962923105975477,2.234267
+Forward-in-time validation,Ridge,2011 Q2,2011,2.84971804139786,1.795393
+Forward-in-time validation,Ridge,2011 Q3,2011,-0.111130085734601,2.564123
+Forward-in-time validation,Ridge,2011 Q4,2011,4.61046706118751,2.734085
+Forward-in-time validation,LASSO,2011 Q1,2011,-0.962923105975477,2.59846
+Forward-in-time validation,LASSO,2011 Q2,2011,2.84971804139786,1.999742
+Forward-in-time validation,LASSO,2011 Q3,2011,-0.111130085734601,2.617744
+Forward-in-time validation,LASSO,2011 Q4,2011,4.61046706118751,3.625097
+Forward-in-time validation,Elastic net,2011 Q1,2011,-0.962923105975477,2.623122
+Forward-in-time validation,Elastic net,2011 Q2,2011,2.84971804139786,2.204191
+Forward-in-time validation,Elastic net,2011 Q3,2011,-0.111130085734601,2.943616
+Forward-in-time validation,Elastic net,2011 Q4,2011,4.61046706118751,3.620697
+Main run (refit),Elastic net,2012 Q1,2012,3.11977313995229,4.358637
+Main run (refit),Elastic net,2012 Q2,2012,1.71711516010546,2.857376
+Main run (refit),Elastic net,2012 Q3,2012,0.53942894478709,2.739668
+Main run (refit),Elastic net,2012 Q4,2012,0.455233837509184,2.371256
+Main run (refit),Random forest,2012 Q1,2012,3.11977313995229,3.929551
+Main run (refit),Random forest,2012 Q2,2012,1.71711516010546,2.889498
+Main run (refit),Random forest,2012 Q3,2012,0.53942894478709,2.152245
+Main run (refit),Random forest,2012 Q4,2012,0.455233837509184,2.644606
+Wider alpha grid,Elastic net,2012 Q1,2012,3.11977313995229,4.0227
+Wider alpha grid,Elastic net,2012 Q2,2012,1.71711516010546,2.517607
+Wider alpha grid,Elastic net,2012 Q3,2012,0.53942894478709,2.488312
+Wider alpha grid,Elastic net,2012 Q4,2012,0.455233837509184,2.097358
+Tuned random forest,Random forest,2012 Q1,2012,3.11977313995229,3.811671
+Tuned random forest,Random forest,2012 Q2,2012,1.71711516010546,2.914275
+Tuned random forest,Random forest,2012 Q3,2012,0.53942894478709,2.079126
+Tuned random forest,Random forest,2012 Q4,2012,0.455233837509184,2.576175
+Forward-in-time validation,Ridge,2012 Q1,2012,3.11977313995229,3.171242
+Forward-in-time validation,Ridge,2012 Q2,2012,1.71711516010546,2.440065
+Forward-in-time validation,Ridge,2012 Q3,2012,0.53942894478709,2.255879
+Forward-in-time validation,Ridge,2012 Q4,2012,0.455233837509184,2.188073
+Forward-in-time validation,LASSO,2012 Q1,2012,3.11977313995229,4.24215
+Forward-in-time validation,LASSO,2012 Q2,2012,1.71711516010546,2.82521
+Forward-in-time validation,LASSO,2012 Q3,2012,0.53942894478709,2.79617
+Forward-in-time validation,LASSO,2012 Q4,2012,0.455233837509184,2.21579
+Forward-in-time validation,Elastic net,2012 Q1,2012,3.11977313995229,4.226394
+Forward-in-time validation,Elastic net,2012 Q2,2012,1.71711516010546,2.81791
+Forward-in-time validation,Elastic net,2012 Q3,2012,0.53942894478709,2.697742
+Forward-in-time validation,Elastic net,2012 Q4,2012,0.455233837509184,2.284326
+Main run (refit),Elastic net,2013 Q1,2013,3.52710397156031,3.234111
+Main run (refit),Elastic net,2013 Q2,2013,0.493281614624408,1.862184
+Main run (refit),Elastic net,2013 Q3,2013,3.12144961578582,2.308828
+Main run (refit),Elastic net,2013 Q4,2013,3.18031914188097,2.677451
+Main run (refit),Random forest,2013 Q1,2013,3.52710397156031,2.166571
+Main run (refit),Random forest,2013 Q2,2013,0.493281614624408,2.040523
+Main run (refit),Random forest,2013 Q3,2013,3.12144961578582,2.335951
+Main run (refit),Random forest,2013 Q4,2013,3.18031914188097,2.434012
+Wider alpha grid,Elastic net,2013 Q1,2013,3.52710397156031,2.647873
+Wider alpha grid,Elastic net,2013 Q2,2013,0.493281614624408,2.103844
+Wider alpha grid,Elastic net,2013 Q3,2013,3.12144961578582,2.268676
+Wider alpha grid,Elastic net,2013 Q4,2013,3.18031914188097,2.822567
+Tuned random forest,Random forest,2013 Q1,2013,3.52710397156031,1.865192
+Tuned random forest,Random forest,2013 Q2,2013,0.493281614624408,1.955381
+Tuned random forest,Random forest,2013 Q3,2013,3.12144961578582,1.991122
+Tuned random forest,Random forest,2013 Q4,2013,3.18031914188097,2.195518
+Forward-in-time validation,Ridge,2013 Q1,2013,3.52710397156031,2.633598
+Forward-in-time validation,Ridge,2013 Q2,2013,0.493281614624408,2.37337
+Forward-in-time validation,Ridge,2013 Q3,2013,3.12144961578582,2.27735
+Forward-in-time validation,Ridge,2013 Q4,2013,3.18031914188097,3.008417
+Forward-in-time validation,LASSO,2013 Q1,2013,3.52710397156031,3.495136
+Forward-in-time validation,LASSO,2013 Q2,2013,0.493281614624408,1.722223
+Forward-in-time validation,LASSO,2013 Q3,2013,3.12144961578582,2.119529
+Forward-in-time validation,LASSO,2013 Q4,2013,3.18031914188097,2.996645
+Forward-in-time validation,Elastic net,2013 Q1,2013,3.52710397156031,3.218771
+Forward-in-time validation,Elastic net,2013 Q2,2013,0.493281614624408,1.880812
+Forward-in-time validation,Elastic net,2013 Q3,2013,3.12144961578582,2.290662
+Forward-in-time validation,Elastic net,2013 Q4,2013,3.18031914188097,2.727013
+Main run (refit),Elastic net,2014 Q1,2014,-1.13242220984731,1.126856
+Main run (refit),Elastic net,2014 Q2,2014,5.3784036840149,3.40021
+Main run (refit),Elastic net,2014 Q3,2014,4.85415596490242,3.224298
+Main run (refit),Elastic net,2014 Q4,2014,2.24486388268446,2.353392
+Main run (refit),Random forest,2014 Q1,2014,-1.13242220984731,1.525708
+Main run (refit),Random forest,2014 Q2,2014,5.3784036840149,3.245083
+Main run (refit),Random forest,2014 Q3,2014,4.85415596490242,3.296403
+Main run (refit),Random forest,2014 Q4,2014,2.24486388268446,2.365947
+Wider alpha grid,Elastic net,2014 Q1,2014,-1.13242220984731,1.191411
+Wider alpha grid,Elastic net,2014 Q2,2014,5.3784036840149,3.444432
+Wider alpha grid,Elastic net,2014 Q3,2014,4.85415596490242,3.179878
+Wider alpha grid,Elastic net,2014 Q4,2014,2.24486388268446,2.438505
+Tuned random forest,Random forest,2014 Q1,2014,-1.13242220984731,1.47097
+Tuned random forest,Random forest,2014 Q2,2014,5.3784036840149,3.378792
+Tuned random forest,Random forest,2014 Q3,2014,4.85415596490242,3.468625
+Tuned random forest,Random forest,2014 Q4,2014,2.24486388268446,2.283751
+Forward-in-time validation,Ridge,2014 Q1,2014,-1.13242220984731,2.170322
+Forward-in-time validation,Ridge,2014 Q2,2014,5.3784036840149,3.363766
+Forward-in-time validation,Ridge,2014 Q3,2014,4.85415596490242,3.089671
+Forward-in-time validation,Ridge,2014 Q4,2014,2.24486388268446,2.573439
+Forward-in-time validation,LASSO,2014 Q1,2014,-1.13242220984731,0.895918
+Forward-in-time validation,LASSO,2014 Q2,2014,5.3784036840149,3.384886
+Forward-in-time validation,LASSO,2014 Q3,2014,4.85415596490242,3.205862
+Forward-in-time validation,LASSO,2014 Q4,2014,2.24486388268446,1.791692
+Forward-in-time validation,Elastic net,2014 Q1,2014,-1.13242220984731,1.825823
+Forward-in-time validation,Elastic net,2014 Q2,2014,5.3784036840149,3.35469
+Forward-in-time validation,Elastic net,2014 Q3,2014,4.85415596490242,3.099752
+Forward-in-time validation,Elastic net,2014 Q4,2014,2.24486388268446,2.475644
+Main run (refit),Elastic net,2015 Q1,2015,3.12702544045322,2.174628
+Main run (refit),Elastic net,2015 Q2,2015,2.95450019327035,2.502234
+Main run (refit),Elastic net,2015 Q3,2015,1.32044468554042,2.824834
+Main run (refit),Elastic net,2015 Q4,2015,0.130080840204272,2.523908
+Main run (refit),Random forest,2015 Q1,2015,3.12702544045322,1.935273
+Main run (refit),Random forest,2015 Q2,2015,2.95450019327035,2.517755
+Main run (refit),Random forest,2015 Q3,2015,1.32044468554042,3.317055
+Main run (refit),Random forest,2015 Q4,2015,0.130080840204272,3.042612
+Wider alpha grid,Elastic net,2015 Q1,2015,3.12702544045322,2.396661
+Wider alpha grid,Elastic net,2015 Q2,2015,2.95450019327035,2.433896
+Wider alpha grid,Elastic net,2015 Q3,2015,1.32044468554042,2.790289
+Wider alpha grid,Elastic net,2015 Q4,2015,0.130080840204272,2.672431
+Tuned random forest,Random forest,2015 Q1,2015,3.12702544045322,2.312878
+Tuned random forest,Random forest,2015 Q2,2015,2.95450019327035,2.320523
+Tuned random forest,Random forest,2015 Q3,2015,1.32044468554042,3.142185
+Tuned random forest,Random forest,2015 Q4,2015,0.130080840204272,2.698733
+Forward-in-time validation,Ridge,2015 Q1,2015,3.12702544045322,2.601526
+Forward-in-time validation,Ridge,2015 Q2,2015,2.95450019327035,2.173152
+Forward-in-time validation,Ridge,2015 Q3,2015,1.32044468554042,2.657386
+Forward-in-time validation,Ridge,2015 Q4,2015,0.130080840204272,2.733857
+Forward-in-time validation,LASSO,2015 Q1,2015,3.12702544045322,2.133058
+Forward-in-time validation,LASSO,2015 Q2,2015,2.95450019327035,2.758556
+Forward-in-time validation,LASSO,2015 Q3,2015,1.32044468554042,2.784664
+Forward-in-time validation,LASSO,2015 Q4,2015,0.130080840204272,2.683031
+Forward-in-time validation,Elastic net,2015 Q1,2015,3.12702544045322,2.095469
+Forward-in-time validation,Elastic net,2015 Q2,2015,2.95450019327035,2.531056
+Forward-in-time validation,Elastic net,2015 Q3,2015,1.32044468554042,2.756531
+Forward-in-time validation,Elastic net,2015 Q4,2015,0.130080840204272,2.628153
+Main run (refit),Elastic net,2016 Q1,2016,2.00851561748081,2.477026
+Main run (refit),Elastic net,2016 Q2,2016,1.87697581296362,2.544438
+Main run (refit),Elastic net,2016 Q3,2016,2.16330424447619,3.244372
+Main run (refit),Elastic net,2016 Q4,2016,2.00582518307897,3.154514
+Main run (refit),Random forest,2016 Q1,2016,2.00851561748081,2.429336
+Main run (refit),Random forest,2016 Q2,2016,1.87697581296362,2.189543
+Main run (refit),Random forest,2016 Q3,2016,2.16330424447619,2.761488
+Main run (refit),Random forest,2016 Q4,2016,2.00582518307897,2.628587
+Wider alpha grid,Elastic net,2016 Q1,2016,2.00851561748081,2.791878
+Wider alpha grid,Elastic net,2016 Q2,2016,1.87697581296362,2.839348
+Wider alpha grid,Elastic net,2016 Q3,2016,2.16330424447619,3.438126
+Wider alpha grid,Elastic net,2016 Q4,2016,2.00582518307897,3.330847
+Tuned random forest,Random forest,2016 Q1,2016,2.00851561748081,2.414023
+Tuned random forest,Random forest,2016 Q2,2016,1.87697581296362,2.186041
+Tuned random forest,Random forest,2016 Q3,2016,2.16330424447619,2.872015
+Tuned random forest,Random forest,2016 Q4,2016,2.00582518307897,2.64027
+Forward-in-time validation,Ridge,2016 Q1,2016,2.00851561748081,2.768356
+Forward-in-time validation,Ridge,2016 Q2,2016,1.87697581296362,3.06702
+Forward-in-time validation,Ridge,2016 Q3,2016,2.16330424447619,3.300457
+Forward-in-time validation,Ridge,2016 Q4,2016,2.00582518307897,3.171404
+Forward-in-time validation,LASSO,2016 Q1,2016,2.00851561748081,2.160958
+Forward-in-time validation,LASSO,2016 Q2,2016,1.87697581296362,2.465729
+Forward-in-time validation,LASSO,2016 Q3,2016,2.16330424447619,3.091482
+Forward-in-time validation,LASSO,2016 Q4,2016,2.00582518307897,3.083443
+Forward-in-time validation,Elastic net,2016 Q1,2016,2.00851561748081,2.14263
+Forward-in-time validation,Elastic net,2016 Q2,2016,1.87697581296362,2.497906
+Forward-in-time validation,Elastic net,2016 Q3,2016,2.16330424447619,3.084866
+Forward-in-time validation,Elastic net,2016 Q4,2016,2.00582518307897,3.038807
+Main run (refit),Elastic net,2017 Q1,2017,2.26073775935092,2.775939
+Main run (refit),Elastic net,2017 Q2,2017,2.13189599145522,2.558038
+Main run (refit),Elastic net,2017 Q3,2017,3.15074840027805,2.263804
+Main run (refit),Elastic net,2017 Q4,2017,3.48422757043778,3.060423
+Main run (refit),Random forest,2017 Q1,2017,2.26073775935092,2.606485
+Main run (refit),Random forest,2017 Q2,2017,2.13189599145522,2.954828
+Main run (refit),Random forest,2017 Q3,2017,3.15074840027805,2.519512
+Main run (refit),Random forest,2017 Q4,2017,3.48422757043778,3.539112
+Wider alpha grid,Elastic net,2017 Q1,2017,2.26073775935092,2.999167
+Wider alpha grid,Elastic net,2017 Q2,2017,2.13189599145522,2.655363
+Wider alpha grid,Elastic net,2017 Q3,2017,3.15074840027805,2.436905
+Wider alpha grid,Elastic net,2017 Q4,2017,3.48422757043778,2.936487
+Tuned random forest,Random forest,2017 Q1,2017,2.26073775935092,2.606485
+Tuned random forest,Random forest,2017 Q2,2017,2.13189599145522,2.954828
+Tuned random forest,Random forest,2017 Q3,2017,3.15074840027805,2.519512
+Tuned random forest,Random forest,2017 Q4,2017,3.48422757043778,3.539112
+Forward-in-time validation,Ridge,2017 Q1,2017,2.26073775935092,3.006214
+Forward-in-time validation,Ridge,2017 Q2,2017,2.13189599145522,2.691967
+Forward-in-time validation,Ridge,2017 Q3,2017,3.15074840027805,2.610277
+Forward-in-time validation,Ridge,2017 Q4,2017,3.48422757043778,2.918056
+Forward-in-time validation,LASSO,2017 Q1,2017,2.26073775935092,2.979301
+Forward-in-time validation,LASSO,2017 Q2,2017,2.13189599145522,2.641753
+Forward-in-time validation,LASSO,2017 Q3,2017,3.15074840027805,2.204254
+Forward-in-time validation,LASSO,2017 Q4,2017,3.48422757043778,3.237781
+Forward-in-time validation,Elastic net,2017 Q1,2017,2.26073775935092,2.987323
+Forward-in-time validation,Elastic net,2017 Q2,2017,2.13189599145522,2.870362
+Forward-in-time validation,Elastic net,2017 Q3,2017,3.15074840027805,2.354843
+Forward-in-time validation,Elastic net,2017 Q4,2017,3.48422757043778,3.17372
+Main run (refit),Elastic net,2018 Q1,2018,2.51987206422442,2.165997
+Main run (refit),Elastic net,2018 Q2,2018,3.45351147823152,2.736642
+Main run (refit),Elastic net,2018 Q3,2018,2.88416824293734,2.861638
+Main run (refit),Elastic net,2018 Q4,2018,1.08386113670349,2.332021
+Main run (refit),Random forest,2018 Q1,2018,2.51987206422442,2.53898
+Main run (refit),Random forest,2018 Q2,2018,3.45351147823152,2.877311
+Main run (refit),Random forest,2018 Q3,2018,2.88416824293734,2.666322
+Main run (refit),Random forest,2018 Q4,2018,1.08386113670349,2.784471
+Wider alpha grid,Elastic net,2018 Q1,2018,2.51987206422442,2.580487
+Wider alpha grid,Elastic net,2018 Q2,2018,3.45351147823152,3.007871
+Wider alpha grid,Elastic net,2018 Q3,2018,2.88416824293734,2.836345
+Wider alpha grid,Elastic net,2018 Q4,2018,1.08386113670349,2.47379
+Tuned random forest,Random forest,2018 Q1,2018,2.51987206422442,2.620553
+Tuned random forest,Random forest,2018 Q2,2018,3.45351147823152,3.019103
+Tuned random forest,Random forest,2018 Q3,2018,2.88416824293734,2.835483
+Tuned random forest,Random forest,2018 Q4,2018,1.08386113670349,2.80057
+Forward-in-time validation,Ridge,2018 Q1,2018,2.51987206422442,2.773813
+Forward-in-time validation,Ridge,2018 Q2,2018,3.45351147823152,3.022853
+Forward-in-time validation,Ridge,2018 Q3,2018,2.88416824293734,2.850817
+Forward-in-time validation,Ridge,2018 Q4,2018,1.08386113670349,2.393751
+Forward-in-time validation,LASSO,2018 Q1,2018,2.51987206422442,1.797752
+Forward-in-time validation,LASSO,2018 Q2,2018,3.45351147823152,2.412992
+Forward-in-time validation,LASSO,2018 Q3,2018,2.88416824293734,2.871683
+Forward-in-time validation,LASSO,2018 Q4,2018,1.08386113670349,2.184556
+Forward-in-time validation,Elastic net,2018 Q1,2018,2.51987206422442,1.802408
+Forward-in-time validation,Elastic net,2018 Q2,2018,3.45351147823152,2.406211
+Forward-in-time validation,Elastic net,2018 Q3,2018,2.88416824293734,2.87764
+Forward-in-time validation,Elastic net,2018 Q4,2018,1.08386113670349,2.189002
+Main run (refit),Elastic net,2019 Q1,2019,3.0491760553339,2.553956
+Main run (refit),Elastic net,2019 Q2,2019,1.9938094687646,1.583608
+Main run (refit),Elastic net,2019 Q3,2019,2.08168831754278,2.820115
+Main run (refit),Elastic net,2019 Q4,2019,2.07353302642659,1.915765
+Main run (refit),Random forest,2019 Q1,2019,3.0491760553339,2.351021
+Main run (refit),Random forest,2019 Q2,2019,1.9938094687646,1.888993
+Main run (refit),Random forest,2019 Q3,2019,2.08168831754278,2.458731
+Main run (refit),Random forest,2019 Q4,2019,2.07353302642659,1.661114
+Wider alpha grid,Elastic net,2019 Q1,2019,3.0491760553339,2.396935
+Wider alpha grid,Elastic net,2019 Q2,2019,1.9938094687646,1.627773
+Wider alpha grid,Elastic net,2019 Q3,2019,2.08168831754278,2.569638
+Wider alpha grid,Elastic net,2019 Q4,2019,2.07353302642659,1.936985
+Tuned random forest,Random forest,2019 Q1,2019,3.0491760553339,2.211596
+Tuned random forest,Random forest,2019 Q2,2019,1.9938094687646,2.05954
+Tuned random forest,Random forest,2019 Q3,2019,2.08168831754278,2.347025
+Tuned random forest,Random forest,2019 Q4,2019,2.07353302642659,1.915757
+Forward-in-time validation,Ridge,2019 Q1,2019,3.0491760553339,2.417405
+Forward-in-time validation,Ridge,2019 Q2,2019,1.9938094687646,1.598725
+Forward-in-time validation,Ridge,2019 Q3,2019,2.08168831754278,2.35151
+Forward-in-time validation,Ridge,2019 Q4,2019,2.07353302642659,1.840878
+Forward-in-time validation,LASSO,2019 Q1,2019,3.0491760553339,2.624841
+Forward-in-time validation,LASSO,2019 Q2,2019,1.9938094687646,1.546493
+Forward-in-time validation,LASSO,2019 Q3,2019,2.08168831754278,2.940686
+Forward-in-time validation,LASSO,2019 Q4,2019,2.07353302642659,1.64041
+Forward-in-time validation,Elastic net,2019 Q1,2019,3.0491760553339,2.646629
+Forward-in-time validation,Elastic net,2019 Q2,2019,1.9938094687646,1.630667
+Forward-in-time validation,Elastic net,2019 Q3,2019,2.08168831754278,2.865817
+Forward-in-time validation,Elastic net,2019 Q4,2019,2.07353302642659,1.724562

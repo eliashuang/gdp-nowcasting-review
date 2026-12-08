@@ -8,6 +8,7 @@
 #           rmse_outer.png       outer-loop RMSE by model
 #           nowcasts.png         nowcasts of AR(1), LASSO and AutoML vs actual GDP growth
 #           leader_per_fold.png  which algorithm AutoML picked in each outer fold
+#           rmse_by_year.png     spread of each model's RMSE over the 20 test years
 #           varimp_full.png      top-15 predictors of the full-sample model (if saved)
 
 suppressPackageStartupMessages({ library(data.table); library(ggplot2) })
@@ -54,7 +55,23 @@ p3 <- ggplot(Fo, aes(test_year, leader_inner_rmse, fill = algo)) + geom_col(widt
        title = "AutoML leader per outer fold") + theme(legend.position = "bottom")
 ggsave(file.path(fig_dir, "leader_per_fold.png"), p3, width = 7, height = 3.6, dpi = 200)
 
-# 4. Variable importance of the best single model on the full sample
+# 4. Spread over the test years (peer review 3.1): one RMSE per model and test year
+#    (4 quarters each). Overlapping boxes = the ranking rests on a few years.
+Y <- melt(P[, c("test_year", "actual", as.character(S$model)), with = FALSE],
+          id.vars = c("test_year", "actual"), variable.name = "model")
+Y <- Y[, .(rmse = sqrt(mean((value - actual)^2))), by = .(model, test_year)]
+Y[, model := factor(model, levels = levels(S$model))]
+p5 <- ggplot(Y, aes(rmse, model)) +
+  geom_boxplot(width = .55, outlier.shape = NA, fill = "#dbe7f8", colour = "#2a6fdb") +
+  geom_point(size = 1.1, alpha = .55, colour = "#2a6fdb", position = position_jitter(height = .12, seed = 1)) +
+  geom_text(data = Y[rmse > 6], aes(label = test_year), size = 2.6, vjust = -.8, colour = "grey40") +
+  labs(x = "RMSE within one test year (pp, annualised; 4 nowcasts)", y = NULL,
+       title = "How much the ranking depends on single years",
+       subtitle = paste0("One dot per model and test year, 2000-2019\nPredictors: ", data_lab)) +
+  theme(plot.title.position = "plot")
+ggsave(file.path(fig_dir, "rmse_by_year.png"), p5, width = 7, height = 4.4, dpi = 200)
+
+# 5. Variable importance of the best single model on the full sample
 vf <- file.path(out_dir, "varimp_full.csv")
 if (file.exists(vf)) {
   V <- fread(vf)[1:15]

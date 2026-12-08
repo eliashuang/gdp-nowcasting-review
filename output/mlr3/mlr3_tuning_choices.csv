@@ -1,0 +1,61 @@
+learner_id,test_year,alpha,s,nrounds,max_depth,eta,mtry.ratio,min.node.size,regr.mse
+"GLM (alpha, lambda) [tuned in mlr3]",2000,0.75,0.4642,,,,,,3.929
+"GLM (alpha, lambda) [tuned in mlr3]",2001,0.25,1,,,,,,3.797
+"GLM (alpha, lambda) [tuned in mlr3]",2002,0.1,2.154,,,,,,3.7
+"GLM (alpha, lambda) [tuned in mlr3]",2003,0.5,0.4642,,,,,,3.579
+"GLM (alpha, lambda) [tuned in mlr3]",2004,0.25,1,,,,,,3.699
+"GLM (alpha, lambda) [tuned in mlr3]",2005,0.1,0.4642,,,,,,3.66
+"GLM (alpha, lambda) [tuned in mlr3]",2006,0.1,1,,,,,,3.498
+"GLM (alpha, lambda) [tuned in mlr3]",2007,0.1,1,,,,,,3.135
+"GLM (alpha, lambda) [tuned in mlr3]",2008,0,0.01,,,,,,3.302
+"GLM (alpha, lambda) [tuned in mlr3]",2009,0.1,2.154,,,,,,4.007
+"GLM (alpha, lambda) [tuned in mlr3]",2010,0.1,2.154,,,,,,4.212
+"GLM (alpha, lambda) [tuned in mlr3]",2011,0.1,1,,,,,,3.661
+"GLM (alpha, lambda) [tuned in mlr3]",2012,0.1,1,,,,,,4.196
+"GLM (alpha, lambda) [tuned in mlr3]",2013,0,0.01,,,,,,4.213
+"GLM (alpha, lambda) [tuned in mlr3]",2014,0.1,1,,,,,,4.139
+"GLM (alpha, lambda) [tuned in mlr3]",2015,0,0.01,,,,,,4.312
+"GLM (alpha, lambda) [tuned in mlr3]",2016,0,0.01,,,,,,3.709
+"GLM (alpha, lambda) [tuned in mlr3]",2017,0.1,2.154,,,,,,4.083
+"GLM (alpha, lambda) [tuned in mlr3]",2018,0.1,2.154,,,,,,4.014
+"GLM (alpha, lambda) [tuned in mlr3]",2019,0.1,2.154,,,,,,3.763
+XGBoost [tuned in mlr3],2000,,,100,2,0.05,,,4.372
+XGBoost [tuned in mlr3],2001,,,300,2,0.1,,,4.617
+XGBoost [tuned in mlr3],2002,,,300,2,0.1,,,4.528
+XGBoost [tuned in mlr3],2003,,,100,2,0.1,,,4.929
+XGBoost [tuned in mlr3],2004,,,300,2,0.05,,,4.946
+XGBoost [tuned in mlr3],2005,,,300,2,0.05,,,5.011
+XGBoost [tuned in mlr3],2006,,,300,2,0.1,,,4.771
+XGBoost [tuned in mlr3],2007,,,300,2,0.1,,,4.506
+XGBoost [tuned in mlr3],2008,,,300,2,0.05,,,4.228
+XGBoost [tuned in mlr3],2009,,,300,2,0.05,,,4.072
+XGBoost [tuned in mlr3],2010,,,300,2,0.1,,,4.627
+XGBoost [tuned in mlr3],2011,,,300,2,0.05,,,4.353
+XGBoost [tuned in mlr3],2012,,,300,2,0.05,,,4.385
+XGBoost [tuned in mlr3],2013,,,300,2,0.05,,,4.392
+XGBoost [tuned in mlr3],2014,,,300,2,0.05,,,4.43
+XGBoost [tuned in mlr3],2015,,,300,2,0.1,,,4.742
+XGBoost [tuned in mlr3],2016,,,300,2,0.1,,,4.592
+XGBoost [tuned in mlr3],2017,,,300,2,0.05,,,4.467
+XGBoost [tuned in mlr3],2018,,,300,2,0.05,,,4.221
+XGBoost [tuned in mlr3],2019,,,300,2,0.05,,,3.908
+Random forest [tuned in mlr3],2000,,,,,,0.3333,5,4.382
+Random forest [tuned in mlr3],2001,,,,,,0.5,3,4.141
+Random forest [tuned in mlr3],2002,,,,,,0.5,3,4.097
+Random forest [tuned in mlr3],2003,,,,,,0.3333,3,4.121
+Random forest [tuned in mlr3],2004,,,,,,0.5,3,4.162
+Random forest [tuned in mlr3],2005,,,,,,0.5,3,4.17
+Random forest [tuned in mlr3],2006,,,,,,0.3333,3,4.172
+Random forest [tuned in mlr3],2007,,,,,,0.5,3,4.114
+Random forest [tuned in mlr3],2008,,,,,,0.3333,3,3.866
+Random forest [tuned in mlr3],2009,,,,,,0.5,3,4.313
+Random forest [tuned in mlr3],2010,,,,,,0.5,3,4.438
+Random forest [tuned in mlr3],2011,,,,,,0.3333,3,4.296
+Random forest [tuned in mlr3],2012,,,,,,0.3333,3,4.532
+Random forest [tuned in mlr3],2013,,,,,,0.5,5,4.713
+Random forest [tuned in mlr3],2014,,,,,,0.3333,5,4.542
+Random forest [tuned in mlr3],2015,,,,,,0.1,3,4.434
+Random forest [tuned in mlr3],2016,,,,,,0.5,3,4.598
+Random forest [tuned in mlr3],2017,,,,,,0.1,3,4.366
+Random forest [tuned in mlr3],2018,,,,,,0.1,3,4.308
+Random forest [tuned in mlr3],2019,,,,,,0.3333,3,4.155

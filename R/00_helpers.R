@@ -49,15 +49,20 @@ resume_folds <- function(pred_file, fold_file) {
   done
 }
 
+# Parallel workers for scripts whose models use 4 threads each (ranger, xgboost):
+# all cores of the machine, 4 per worker. Results don't depend on the worker count.
+n_workers <- function() max(1L, parallel::detectCores() %/% 4L)
+
 # Fold ids 1..k in contiguous blocks (time order kept, no shuffling).
 blocked_folds <- function(n, k) ceiling(seq_len(n) / (n / k))
 
-# Elastic net: cv.glmnet for every alpha in enet_alphas on the given inner folds;
-# returns the fit with the lowest inner-CV error, with the chosen alpha in $alpha.
-fit_enet <- function(X, y, fid) {
-  fits <- lapply(enet_alphas, function(a) glmnet::cv.glmnet(X, y, alpha = a, foldid = fid))
+# Elastic net: cv.glmnet for every alpha in alphas (default: enet_alphas) on the
+# given inner folds; returns the fit with the lowest inner-CV error, with the chosen
+# alpha in $alpha.
+fit_enet <- function(X, y, fid, alphas = enet_alphas) {
+  fits <- lapply(alphas, function(a) glmnet::cv.glmnet(X, y, alpha = a, foldid = fid))
   best <- which.min(sapply(fits, function(m) min(m$cvm)))
-  m <- fits[[best]]; m$alpha <- enet_alphas[best]
+  m <- fits[[best]]; m$alpha <- alphas[best]
   m
 }
 
@@ -65,6 +70,68 @@ fit_enet <- function(X, y, fid) {
 fit_rf <- function(X, y) {
   ranger::ranger(x = X, y = y, num.trees = rf_trees, mtry = floor(ncol(X) / 3),
                  min.node.size = rf_min_node, seed = seed, num.threads = 4)
+}
+
+# --- Robustness checks from the peer review (settings in 00_config.R) -------------
+
+# Clip every indicator of the test rows to its range in the training window (the
+# limits come from the training rows only, so this stays inside the resampling).
+# Works on data frames and matrices; columns in clip_exclude are left as they are.
+clip_to_train <- function(Xtr, Xte) {
+  for (j in setdiff(colnames(Xte), clip_exclude)) {
+    Xte[, j] <- pmin(pmax(Xte[, j], min(Xtr[, j])), max(Xtr[, j]))
+  }
+  Xte
+}
+
+# Random forest tuned on the blocked inner folds: every row of rf_grid is scored by
+# its inner-CV MSE (same folds fid as fit_enet), the best one is refit on all rows.
+# The chosen setting is attached as $tuned.
+fit_rf_tuned <- function(X, y, fid) {
+  fit <- function(Xa, ya, share, node) {
+    ranger::ranger(x = Xa, y = ya, num.trees = rf_trees, mtry = max(1, floor(ncol(Xa) * share)),
+                   min.node.size = node, seed = seed, num.threads = 4)
+  }
+  cv <- sapply(seq_len(nrow(rf_grid)), function(g) {
+    mean(unlist(lapply(sort(unique(fid)), function(k) {
+      m <- fit(X[fid != k, , drop = FALSE], y[fid != k], rf_grid$mtry_share[g], rf_grid$min_node[g])
+      (predict(m, X[fid == k, , drop = FALSE])$predictions - y[fid == k])^2
+    })))
+  })
+  best <- which.min(cv)
+  m <- fit(X, y, rf_grid$mtry_share[best], rf_grid$min_node[best])
+  m$tuned <- cbind(rf_grid[best, ], cv_mse = cv[best])
+  m
+}
+
+# glmnet tuned forward in time (peer review 3.3): fit on all but the last
+# forward_val_quarters rows, pick alpha (from alphas) and lambda by the error on those
+# last rows, refit on all rows. Predict with predict(m, X, s = m$lambda_best).
+fit_glmnet_forward <- function(X, y, alphas) {
+  n <- nrow(X); old <- seq_len(n - forward_val_quarters); new <- setdiff(seq_len(n), old)
+  scores <- lapply(alphas, function(a) {
+    f <- glmnet::glmnet(X[old, , drop = FALSE], y[old], alpha = a)
+    err <- colMeans((predict(f, X[new, , drop = FALSE]) - y[new])^2)
+    list(alpha = a, lambda = f$lambda[which.min(err)], err = min(err))
+  })
+  best <- scores[[which.min(sapply(scores, `[[`, "err"))]]
+  m <- glmnet::glmnet(X, y, alpha = best$alpha)
+  m$alpha_best <- best$alpha; m$lambda_best <- best$lambda
+  m
+}
+
+# FRED-MD group of every predictor column (data/fred_md_groups.csv, McCracken & Ng
+# 2016). Column "<series>_r<k>" belongs to the group of <series>; column names went
+# through make.names() in 02, so the series names are matched the same way.
+fred_md_group_order <- c("Output & income", "Labour market", "Housing",
+                         "Consumption, orders & inventories", "Money & credit",
+                         "Interest & exchange rates", "Prices", "Stock market", "Lagged GDP growth")
+fred_md_group_of <- function(xs) {
+  grp_map <- data.table::fread(here::here("data", "fred_md_groups.csv"))
+  g <- ifelse(xs == "GDP_growth_L1", "Lagged GDP growth",
+              grp_map$group[match(sub("_r[0-2]$", "", xs), make.names(grp_map$series))])
+  if (anyNA(g)) stop("No FRED-MD group for: ", paste(xs[is.na(g)], collapse = ", "))
+  g
 }
 
 # PCA factor regression (Stock & Watson diffusion index): y ~ GDP_L1 + F1..Fr,
@@ -83,12 +150,21 @@ pca_factor <- function(tr, te, xs, rmax = 10) {
 
 rmse <- function(e) sqrt(mean(e^2))   # e = vector of nowcast errors
 
-# Diebold-Mariano t statistic for squared-error loss, without HAC correction.
+# Diebold-Mariano t statistic for squared-error loss with a Newey-West (HAC)
+# standard error: Bartlett kernel, no prewhitening, the same as
+# sandwich::NeweyWest(lm(d ~ 1), lag = lag, prewhite = FALSE, adjust = FALSE).
+# The loss difference is autocorrelated (about 0.3 at lag 1 for most models), so
+# the plain t statistic, used until 2026-12, was too confident (peer review 3.1).
 # Positive = the model with errors e beats the benchmark (errors e_bench);
 # |t| > 1.96 is significant at 5%. NA when the two error series are identical.
-dm_t <- function(e_bench, e) {
-  d <- e_bench^2 - e^2
-  if (sd(d) == 0) NA_real_ else mean(d) / (sd(d) / sqrt(length(d)))
+# nw_lag(): rule-of-thumb lag floor(4 (n/100)^(2/9)): 3 for 80 quarters, 4 for 100.
+nw_lag <- function(n) floor(4 * (n / 100)^(2 / 9))
+dm_t <- function(e_bench, e, lag = nw_lag(length(e))) {
+  d <- e_bench^2 - e^2; n <- length(d); u <- d - mean(d)
+  if (all(u == 0)) return(NA_real_)
+  gam <- sapply(0:lag, function(l) sum(u[(l + 1):n] * u[1:(n - l)]) / n)   # autocovariances
+  v   <- gam[1] + 2 * sum((1 - seq_len(lag) / (lag + 1)) * gam[-1])      # Bartlett weights
+  mean(d) / sqrt(v / n)
 }
 
 # Record the software versions behind a run (called by run_all.R).

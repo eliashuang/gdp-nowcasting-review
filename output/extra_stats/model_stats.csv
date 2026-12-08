@@ -1,15 +1,15 @@
 run,model,rmse,mae,rmse_crisis,rmse_calm,sse_share_crisis,rmse_without_2008Q1,dm_vs_ar,dm_vs_ar_calm,best_model,dm_best_vs_this
-automl_monthly,Mean,2.5087,1.6961,5.8595,1.7828,0.5455,2.4481,-0.9324,1.5656,Elastic net,2.1762
-automl_monthly,AR(1),2.3149,1.6335,4.3661,1.9586,0.3557,2.2553,,,Elastic net,2.8
-automl_monthly,PCA factors,1.88,1.481,3.7872,1.5276,0.4058,1.8539,1.8083,2.6026,Elastic net,0.3063
-automl_monthly,Ridge,2.0041,1.458,4.3615,1.5327,0.4736,1.8266,1.5847,3.0054,Elastic net,1.0349
-automl_monthly,LASSO,1.9421,1.466,3.8289,1.6006,0.3887,1.8943,2.6265,2.3898,Elastic net,1.6568
-automl_monthly,Elastic net,1.8322,1.3916,3.3897,1.5663,0.3423,1.7946,2.8,2.589,Elastic net,
-automl_monthly,Random forest,1.9688,1.4595,3.9852,1.5944,0.4097,1.9285,2.3209,2.5068,Elastic net,1.5291
-automl_monthly,AutoML leader,2.4531,1.6855,6.1152,1.591,0.6214,2.0882,-0.3744,2.3617,Elastic net,1.5959
-automl_quarterly,Mean,2.5087,1.6961,5.8595,1.7828,0.5455,2.4481,-0.9324,1.5656,LASSO,2.148
-automl_quarterly,AR(1),2.3149,1.6335,4.3661,1.9586,0.3557,2.2553,,,LASSO,2.5319
-automl_quarterly,Ridge,1.6375,1.233,2.5578,1.5008,0.244,1.6277,2.719,2.8373,LASSO,1.1544
-automl_quarterly,LASSO,1.5341,1.1891,2.1049,1.457,0.1882,1.5138,2.5319,3.0114,LASSO,
-automl_quarterly,Random forest,1.7005,1.2555,2.9756,1.493,0.3062,1.6655,2.8362,2.7507,LASSO,1.2393
-automl_quarterly,AutoML leader,1.6848,1.279,2.792,1.5125,0.2746,1.6861,2.3539,2.5224,LASSO,1.5941
+automl_monthly,Mean,2.5087,1.6961,5.8595,1.7828,0.5455,2.4481,-0.659,1.3234,Elastic net,1.5193
+automl_monthly,AR(1),2.3149,1.6335,4.3661,1.9586,0.3557,2.2553,,,Elastic net,2.2644
+automl_monthly,OLS on PCA factors,1.88,1.481,3.7872,1.5276,0.4058,1.8539,2.014,1.9844,Elastic net,0.4372
+automl_monthly,Ridge,2.0041,1.458,4.3615,1.5327,0.4736,1.8266,1.5093,2.2626,Elastic net,0.882
+automl_monthly,LASSO,1.9421,1.466,3.8289,1.6006,0.3887,1.8943,2.0501,1.8885,Elastic net,1.7045
+automl_monthly,Elastic net,1.8322,1.3916,3.3897,1.5663,0.3423,1.7946,2.2644,2.0982,Elastic net,
+automl_monthly,Random forest,1.9688,1.4595,3.9852,1.5944,0.4097,1.9285,1.8263,1.9182,Elastic net,1.4671
+automl_monthly,AutoML leader,2.4531,1.6855,6.1152,1.591,0.6214,2.0882,-0.3671,1.8934,Elastic net,1.4461
+automl_quarterly,Mean,2.5087,1.6961,5.8595,1.7828,0.5455,2.4481,-0.659,1.3234,LASSO,1.6083
+automl_quarterly,AR(1),2.3149,1.6335,4.3661,1.9586,0.3557,2.2553,,,LASSO,2.294
+automl_quarterly,Ridge,1.6375,1.233,2.5578,1.5008,0.244,1.6277,2.3784,2.5249,LASSO,1.3776
+automl_quarterly,LASSO,1.5341,1.1891,2.1049,1.457,0.1882,1.5138,2.294,2.5968,LASSO,
+automl_quarterly,Random forest,1.7005,1.2555,2.9756,1.493,0.3062,1.6655,2.475,2.3712,LASSO,1.3043
+automl_quarterly,AutoML leader,1.6848,1.279,2.792,1.5125,0.2746,1.6861,2.2453,2.2784,LASSO,1.388

@@ -1,0 +1,89 @@
+run,period,n,model,rmse,mae,dm_vs_ar
+Main run,2000-2024,100,Mean,5.143,2.341,0.908
+Main run,2000-2024,100,AR(1),6.011,2.533,
+Main run,2000-2024,100,OLS on PCA factors,2.255,1.668,1.127
+Main run,2000-2024,100,Ridge,2.51,1.72,1.131
+Main run,2000-2024,100,LASSO,3.859,2.024,1.09
+Main run,2000-2024,100,Elastic net,2.885,1.797,1.145
+Main run,2000-2024,100,Random forest,4.595,2.155,1.137
+Main run,2000-2024,100,AutoML leader,2.689,1.863,1.052
+Main run,without 2020-21,92,Mean,2.4,1.626,-0.65
+Main run,without 2020-21,92,AR(1),2.226,1.589,
+Main run,without 2020-21,92,OLS on PCA factors,2.028,1.554,0.878
+Main run,without 2020-21,92,Ridge,2.015,1.51,1.039
+Main run,without 2020-21,92,LASSO,1.999,1.561,1.222
+Main run,without 2020-21,92,Elastic net,1.887,1.475,1.662
+Main run,without 2020-21,92,Random forest,1.978,1.534,1.416
+Main run,without 2020-21,92,AutoML leader,2.484,1.756,-0.684
+Main run,2008-09,8,Mean,5.825,4.637,-1.743
+Main run,2008-09,8,AR(1),4.329,3.099,
+Main run,2008-09,8,OLS on PCA factors,4.223,3.657,0.107
+Main run,2008-09,8,Ridge,4.366,3.487,-0.039
+Main run,2008-09,8,LASSO,3.754,2.863,1.065
+Main run,2008-09,8,Elastic net,3.378,2.598,1.456
+Main run,2008-09,8,Random forest,3.967,3.186,0.543
+Main run,2008-09,8,AutoML leader,6.376,5.51,-1.123
+Main run,2020-21,8,Mean,16.26,10.571,1.202
+Main run,2020-21,8,AR(1),19.868,13.39,
+Main run,2020-21,8,OLS on PCA factors,4.032,2.985,1.543
+Main run,2020-21,8,Ridge,5.666,4.137,1.548
+Main run,2020-21,8,LASSO,11.842,7.352,1.376
+Main run,2020-21,8,Elastic net,7.941,5.494,1.524
+Main run,2020-21,8,Random forest,14.799,9.289,1.42
+Main run,2020-21,8,AutoML leader,4.411,3.099,1.544
+Main run,2022-2024,12,Mean,1.463,1.048,-0.684
+Main run,2022-2024,12,AR(1),1.444,1.051,
+Main run,2022-2024,12,OLS on PCA factors,2.222,1.596,-1.35
+Main run,2022-2024,12,Ridge,1.847,1.378,-1.767
+Main run,2022-2024,12,LASSO,2.29,1.918,-2.998
+Main run,2022-2024,12,Elastic net,2.144,1.784,-2.674
+Main run,2022-2024,12,Random forest,1.647,1.223,-1.658
+Main run,2022-2024,12,AutoML leader,1.871,1.49,-2.042
+Clipped to training range,2000-2024,100,Mean,5.143,2.341,0.908
+Clipped to training range,2000-2024,100,AR(1),6.011,2.533,
+Clipped to training range,2000-2024,100,OLS on PCA factors,3.727,1.892,1.165
+Clipped to training range,2000-2024,100,Ridge,4.19,1.966,1.171
+Clipped to training range,2000-2024,100,LASSO,3.864,2.029,1.135
+Clipped to training range,2000-2024,100,Elastic net,3.886,1.939,1.162
+Clipped to training range,2000-2024,100,Random forest,4.595,2.155,1.137
+Clipped to training range,2000-2024,100,AutoML leader,4.155,2.101,1.122
+Clipped to training range,without 2020-21,92,Mean,2.4,1.626,-0.65
+Clipped to training range,without 2020-21,92,AR(1),2.226,1.589,
+Clipped to training range,without 2020-21,92,OLS on PCA factors,1.816,1.433,1.619
+Clipped to training range,without 2020-21,92,Ridge,1.824,1.408,1.993
+Clipped to training range,without 2020-21,92,LASSO,1.939,1.53,1.474
+Clipped to training range,without 2020-21,92,Elastic net,1.838,1.428,1.799
+Clipped to training range,without 2020-21,92,Random forest,1.978,1.534,1.416
+Clipped to training range,without 2020-21,92,AutoML leader,2.034,1.576,0.841
+Clipped to training range,2008-09,8,Mean,5.825,4.637,-1.743
+Clipped to training range,2008-09,8,AR(1),4.329,3.099,
+Clipped to training range,2008-09,8,OLS on PCA factors,2.946,2.319,1.679
+Clipped to training range,2008-09,8,Ridge,3.287,2.499,1.654
+Clipped to training range,2008-09,8,LASSO,3.542,2.685,1.303
+Clipped to training range,2008-09,8,Elastic net,3.195,2.277,1.595
+Clipped to training range,2008-09,8,Random forest,3.967,3.186,0.543
+Clipped to training range,2008-09,8,AutoML leader,4.18,3.608,0.132
+Clipped to training range,2020-21,8,Mean,16.26,10.571,1.202
+Clipped to training range,2020-21,8,AR(1),19.868,13.39,
+Clipped to training range,2020-21,8,OLS on PCA factors,11.65,7.176,1.496
+Clipped to training range,2020-21,8,Ridge,13.461,8.38,1.466
+Clipped to training range,2020-21,8,LASSO,11.975,7.765,1.479
+Clipped to training range,2020-21,8,Elastic net,12.243,7.82,1.488
+Clipped to training range,2020-21,8,Random forest,14.799,9.289,1.42
+Clipped to training range,2020-21,8,AutoML leader,12.97,8.142,1.48
+Clipped to training range,2022-2024,12,Mean,1.463,1.048,-0.684
+Clipped to training range,2022-2024,12,AR(1),1.444,1.051,
+Clipped to training range,2022-2024,12,OLS on PCA factors,2.188,1.584,-1.365
+Clipped to training range,2022-2024,12,Ridge,1.855,1.348,-1.715
+Clipped to training range,2022-2024,12,LASSO,2.133,1.719,-2.53
+Clipped to training range,2022-2024,12,Elastic net,2.043,1.633,-2.107
+Clipped to training range,2022-2024,12,Random forest,1.647,1.223,-1.658
+Clipped to training range,2022-2024,12,AutoML leader,1.881,1.433,-1.77
+COVID years left out of training,2022-2024,12,Mean,1.467,1.052,1.184
+COVID years left out of training,2022-2024,12,AR(1),1.873,1.175,
+COVID years left out of training,2022-2024,12,OLS on PCA factors,2.078,1.689,-0.813
+COVID years left out of training,2022-2024,12,Ridge,1.828,1.304,0.235
+COVID years left out of training,2022-2024,12,LASSO,1.751,1.345,0.365
+COVID years left out of training,2022-2024,12,Elastic net,1.698,1.291,0.534
+COVID years left out of training,2022-2024,12,Random forest,1.7,1.203,0.652
+COVID years left out of training,2022-2024,12,AutoML leader,1.776,1.313,0.442

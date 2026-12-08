@@ -1,0 +1,13 @@
+run,leader,leader_algo,quarter,actual,nowcast,rerun_matches_04
+As in 04,GLM_1,glm,2008 Q1,-2.305,9.396,TRUE
+As in 04,GLM_1,glm,2008 Q2,2.06,-3.521,TRUE
+As in 04,GLM_1,glm,2008 Q3,-2.171,-0.844,TRUE
+As in 04,GLM_1,glm,2008 Q4,-8.75,-1.862,TRUE
+Without NONBORRES,GLM_1,glm,2008 Q1,-2.305,1.328,TRUE
+Without NONBORRES,GLM_1,glm,2008 Q2,2.06,1.455,TRUE
+Without NONBORRES,GLM_1,glm,2008 Q3,-2.171,-0.857,TRUE
+Without NONBORRES,GLM_1,glm,2008 Q4,-8.75,-1.396,TRUE
+Clipped to training range,GLM_1,glm,2008 Q1,-2.305,1.267,TRUE
+Clipped to training range,GLM_1,glm,2008 Q2,2.06,1.352,TRUE
+Clipped to training range,GLM_1,glm,2008 Q3,-2.171,-1.307,TRUE
+Clipped to training range,GLM_1,glm,2008 Q4,-8.75,-1.409,TRUE

@@ -47,7 +47,7 @@
 # Run     Rscript R/11_interpretation.R   (~3 min; after 04)
 
 suppressPackageStartupMessages({
-  library(glmnet); library(data.table); library(ggplot2); library(iml)
+  library(glmnet); library(ranger); library(data.table); library(ggplot2); library(iml)   # ranger: predict() on the refits
 })
 source(here::here("R", "00_config.R"))    # settings (seed, AutoML budget, benchmarks)
 source(here::here("R", "00_helpers.R"))   # shared functions
@@ -67,18 +67,13 @@ year <- as.integer(substr(df$quarter, 1, 4))
 xs   <- setdiff(names(df), c("quarter", "y"))
 test_years <- 2000:2019
 
-# --- Feature groups ----------------------------------------------------------------
-# Column "<series>_r<k>" belongs to the FRED-MD group of <series>; column names went
-# through make.names() in 02, so the series names are matched the same way.
-grp_map <- fread(here::here("data", "fred_md_groups.csv"))
+# --- Feature groups (fred_md_group_of() in 00_helpers.R) ------------------------------
+col_group   <- fred_md_group_of(xs)
+group_order <- fred_md_group_order
+groups      <- split(xs, col_group)[group_order]
+grp_map <- fread(here::here("data", "fred_md_groups.csv"))   # for the readable labels below
 grp_map[, col := make.names(series)]
 col_series <- sub("_r[0-2]$", "", xs)
-col_group  <- ifelse(xs == "GDP_growth_L1", "Lagged GDP growth", grp_map$group[match(col_series, grp_map$col)])
-if (anyNA(col_group)) stop("No FRED-MD group for: ", paste(xs[is.na(col_group)], collapse = ", "))
-groups <- split(xs, col_group)
-group_order <- c("Output & income", "Labour market", "Housing", "Consumption, orders & inventories",
-                 "Money & credit", "Interest & exchange rates", "Prices", "Stock market", "Lagged GDP growth")
-groups <- groups[group_order]
 
 # Readable predictor names: "PAYEMS (m-1)" = payrolls, one month before the latest
 # available month. The original series names come from data/fred_md_groups.csv.
@@ -101,7 +96,8 @@ predict_model <- function(m, newdata) {
 models <- c("Elastic net", "Random forest")
 
 step("refitting both models in the 20 outer folds ...")
-fits <- lapply(setNames(test_years, test_years), function(Y) fit_models(df[year < Y, ]))
+fits <- parallel::mclapply(setNames(test_years, test_years), function(Y) fit_models(df[year < Y, ]),
+                           mc.cores = n_workers())   # deterministic, so identical in parallel
 te   <- which(year %in% test_years)
 fold <- year[te]
 # Nowcasts for the 80 test quarters, each from the model of its own fold
@@ -189,7 +185,7 @@ group_shapley <- function(m, x, background) {
 
 step("group Shapley values for 80 quarters x 2 models ...")
 X_all <- as.matrix(df[xs])
-shap <- rbindlist(lapply(seq_along(te), function(i) {
+shap <- rbindlist(parallel::mclapply(seq_along(te), mc.cores = n_workers(), FUN = function(i) {
   Y  <- fold[i]; tr <- which(year < Y)
   bg <- X_all[tr[unique(round(seq(1, length(tr), length.out = 50)))], , drop = FALSE]   # 50 quarters, evenly spaced
   rbindlist(lapply(models, function(m) {

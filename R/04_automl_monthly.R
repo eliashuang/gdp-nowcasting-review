@@ -24,8 +24,13 @@
 # Writes  output/automl_monthly/ -- same files as 03_automl_quarterly.R, plus
 #           folds.csv: enet_alpha (chosen elastic-net alpha), pca_factors (r by BIC)
 #           summary.csv: dm_vs_pca (DM t vs the PCA factor benchmark)
-# Run     Rscript R/04_automl_monthly.R   (~17 min on 4 H2O threads)
+# Run     Rscript R/04_automl_monthly.R   (~14 min on 4 H2O threads)
 #         Resumable like 03: test years already in folds.csv are skipped.
+#         Rscript R/04_automl_monthly.R clip   robustness check from the peer review:
+#           every indicator of the test quarters is clipped to its range in the
+#           training window (clip_to_train() in 00_helpers.R) before any model sees
+#           it -> output/automl_monthly_clipped/ (folds.csv adds n_clipped). The
+#           full-sample model is not refit in this mode (it has no test quarters).
 
 suppressPackageStartupMessages({
   library(h2o); library(glmnet); library(data.table)
@@ -35,7 +40,8 @@ source(here::here("R", "00_helpers.R"))   # shared functions
 source(here::here("R", "01_features_quarterly.R"))
 source(here::here("R", "02_features_monthly.R"))
 
-out_dir <- here::here("output", "automl_monthly")
+clip    <- "clip" %in% commandArgs(trailingOnly = TRUE)
+out_dir <- here::here("output", if (clip) "automl_monthly_clipped" else "automl_monthly")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 test_years <- 2000:2019
 
@@ -54,6 +60,11 @@ for (Y in setdiff(test_years, done)) {
   itr <- which(year < Y); ite <- which(year == Y)
   tr  <- df[itr, ]; te <- df[ite, ]
   fid <- blocked_folds(nrow(tr), inner_k)
+  if (clip) {
+    te_raw <- te[xs]
+    te[xs] <- clip_to_train(tr[xs], te[xs])
+    n_clipped <- sum(te[xs] != te_raw)
+  }
 
   # --- baselines ---
   p_mean <- rep(mean(tr$y), length(ite))
@@ -74,7 +85,7 @@ for (Y in setdiff(test_years, done)) {
   aml <- h2o.automl(x = xs, y = "y", training_frame = trh, fold_column = "fold",
                     max_models = max_models, exclude_algos = exclude_algos,
                     sort_metric = "RMSE", seed = seed,
-                    project_name = paste0("nowcast_m_", Y))
+                    project_name = paste0(if (clip) "nowcast_mc_" else "nowcast_m_", Y))
   lb     <- as.data.frame(aml@leaderboard)
   leader <- aml@leader
   p_aml  <- as.vector(h2o.predict(leader, teh)$predict)
@@ -84,7 +95,7 @@ for (Y in setdiff(test_years, done)) {
 
   fwrite(data.table(
     quarter = te$quarter, test_year = Y, actual = te$y,
-    Mean = p_mean, `AR(1)` = p_ar, `PCA factors` = pca$pred,
+    Mean = p_mean, `AR(1)` = p_ar, `OLS on PCA factors` = pca$pred,
     Ridge = as.vector(predict(ridge, Xte, s = "lambda.min")),
     LASSO = as.vector(predict(lasso, Xte, s = "lambda.min")),
     `Elastic net` = as.vector(predict(enet, Xte, s = "lambda.min")),
@@ -97,6 +108,7 @@ for (Y in setdiff(test_years, done)) {
     leader_inner_rmse = lb$rmse[1], best_single = single_id,
     lasso_nsel = sum(coef(lasso, s = "lambda.min")[-1] != 0),
     enet_alpha = enet$alpha, pca_factors = pca$r,
+    n_clipped = if (clip) n_clipped else NULL,
     minutes = round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 2)
   ), fold_file, append = file.exists(fold_file))
   message(Y, ": leader ", leader@model_id, " (", round(lb$rmse[1], 3), ")")
@@ -116,7 +128,7 @@ summ <- data.table(
   rmse_calm  = sapply(E, function(e) rmse(e[!gfc])),
   dm_vs_ar   = sapply(E, function(e) dm_t(E[["AR(1)"]], e)),
   dm_vs_lasso = sapply(E, function(e) dm_t(E[["LASSO"]], e)),
-  dm_vs_pca  = sapply(E, function(e) dm_t(E[["PCA factors"]], e))
+  dm_vs_pca  = sapply(E, function(e) dm_t(E[["OLS on PCA factors"]], e))
 )[order(rmse)]
 fwrite(summ[, lapply(.SD, function(v) if (is.numeric(v)) round(v, 3) else v)],
        file.path(out_dir, "summary.csv"))
@@ -124,7 +136,7 @@ print(summ)
 
 # --- final model: AutoML on the full sample (what you would deploy) ---
 # Its inner-CV score is optimistic; the honest estimate is the outer RMSE above.
-if (!file.exists(file.path(out_dir, "leaderboard_full.csv"))) {
+if (!clip && !file.exists(file.path(out_dir, "leaderboard_full.csv"))) {
   h2o.removeAll()
   allh <- as.h2o(cbind(df[c("y", xs)], fold = blocked_folds(nrow(df), inner_k) - 1L))
   aml <- h2o.automl(x = xs, y = "y", training_frame = allh, fold_column = "fold",

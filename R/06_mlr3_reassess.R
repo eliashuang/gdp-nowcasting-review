@@ -11,17 +11,26 @@
 # The hyperparameters are frozen; only the model parameters are refit in each
 # outer fold, so no tuning happens on test data.
 #
+# Next to the frozen specs, the same three model families are TUNED in mlr3 by grid
+# search (mlr3tuning AutoTuner, grids in 00_config.R): in every outer fold the grid
+# is scored on blocked inner folds of the training window only (contiguous blocks in
+# time order, as everywhere else in the project), the best setting is refit on the
+# whole training window and nowcasts the test year. This is nested resampling, so
+# the tuned learners' outer RMSE is honest.
+#
 # Reads   output/mlr3/automl_specs.json, glm_h2o_fit_*.csv   (05)
 #         data/raw/FRED-MD-2020-02.csv, FRED-QD-2020-02.csv                  (via 04)
 # Writes  output/mlr3/
 #           glm_translation_check.csv  GLM translation vs H2O's fitted values
 #           mlr3_benchmark.csv         pooled RMSE, MAE, crisis/calm RMSE, DM vs AR(1)
 #           mlr3_predictions.csv       every outer-fold nowcast, per learner
+#           mlr3_tuning_choices.csv    the grid setting chosen in each outer fold
 #         output/figures/mlr3/rmse_mlr3.png
-# Run     Rscript R/06_mlr3_reassess.R   (~1 min; after 05)
+# Run     Rscript R/06_mlr3_reassess.R   (~5 min on 32 cores; after 05)
 
 suppressPackageStartupMessages({
-  library(mlr3); library(mlr3learners); library(paradox); library(data.table); library(jsonlite); library(R6)
+  library(mlr3); library(mlr3learners); library(mlr3tuning); library(paradox); library(data.table)
+  library(jsonlite); library(R6)
 })
 lgr::get_logger("mlr3")$set_threshold("warn")
 source(here::here("R", "00_config.R"))    # settings (seed, AutoML budget, benchmarks)
@@ -143,6 +152,62 @@ design <- rbind(
   data.table(task = list(task_ar), learner = list(lrn_ar), resampling = list(outer)))
 bmr <- benchmark(design, store_models = FALSE)
 
+# --- Learners tuned by grid search, nested in the outer folds -------------------------
+# Inner resampling: contiguous blocks in time order (mlr3's own "cv" shuffles rows).
+# The task's rows are in time order, so sorting the row ids keeps the time order.
+ResamplingBlockedCV <- R6Class("ResamplingBlockedCV", inherit = Resampling,
+  public = list(initialize = function() {
+    ps <- ps(folds = p_int(2L, tags = "required")); ps$set_values(folds = inner_k)
+    super$initialize(id = "blocked_cv", param_set = ps, label = "Blocked CV (time order)")
+  }),
+  active = list(iters = function(rhs) as.integer(self$param_set$values$folds)),
+  private = list(
+    .sample = function(ids, ...) {   # same blocks as blocked_folds() in 00_helpers.R, written
+      ids <- sort(ids)                 # out here because parallel workers don't have that function
+      k <- self$param_set$values$folds; n <- length(ids)
+      data.table(row_id = ids, fold = as.integer(ceiling(seq_len(n) / (n / k))), key = "fold")
+    },
+    .get_train = function(i) self$instance[!list(i), "row_id", on = "fold"][[1L]],
+    .get_test  = function(i) self$instance[list(i), "row_id", on = "fold"][[1L]],
+    .combine   = function(instances) rbindlist(instances, use.names = TRUE),
+    deep_clone = function(name, value) switch(name, instance = copy(value),
+                                              .param_set = value$clone(deep = TRUE), value)))
+
+# Wrap a learner in an AutoTuner that tries every row of grid (a grid search) on the
+# blocked inner folds and refits the best one on the whole training window.
+tuned <- function(learner, space, grid, id) {
+  at <- auto_tuner(tuner = tnr("design_points", design = as.data.table(grid)), learner = learner,
+                   resampling = ResamplingBlockedCV$new(), measure = msr("regr.mse"),
+                   search_space = space, terminator = trm("none"))
+  at$id <- id
+  at
+}
+L_tuned <- list(
+  tuned(lrn("regr.glmnet"), ps(alpha = p_dbl(0, 1), s = p_dbl(0)), mlr3_grid_glmnet,
+        "GLM (alpha, lambda) [tuned in mlr3]"),
+  tuned(lrn("regr.xgboost", booster = "gbtree", subsample = 1, colsample_bytree = 1, nthread = 4),
+        ps(nrounds = p_int(1), max_depth = p_int(1), eta = p_dbl(0, 1)),
+        transform(mlr3_grid_xgb, nrounds = as.integer(nrounds), max_depth = as.integer(max_depth)),
+        "XGBoost [tuned in mlr3]"),
+  tuned(lrn("regr.ranger", num.trees = rf_trees, seed = seed, num.threads = 4),
+        ps(mtry.ratio = p_dbl(0, 1), min.node.size = p_int(1)),
+        data.frame(mtry.ratio = rf_grid$mtry_share, min.node.size = as.integer(rf_grid$min_node)),
+        "Random forest [tuned in mlr3]"))
+message("Tuning ", length(L_tuned), " learners by grid search in ", length(test_years), " outer folds ...")
+# Outer folds in parallel, in separate R sessions ("multisession"): forked workers
+# ("multicore") hang once xgboost's OpenMP threads have started in this session.
+future::plan("multisession", workers = n_workers())
+bmr_tuned <- benchmark(data.table(task = list(task), learner = L_tuned, resampling = list(outer)),
+                       store_models = TRUE)
+future::plan("sequential")
+choices <- as.data.table(extract_inner_tuning_results(bmr_tuned))
+choices[, test_year := test_years[iteration]]
+keep_cols <- intersect(c("learner_id", "test_year", "alpha", "s", "nrounds", "max_depth", "eta",
+                         "mtry.ratio", "min.node.size", "regr.mse"), names(choices))
+fwrite(choices[, ..keep_cols][, lapply(.SD, function(v) if (is.numeric(v)) signif(v, 4) else v)],
+       file.path(out_dir, "mlr3_tuning_choices.csv"))
+bmr$combine(bmr_tuned)
+
 # Pooled ("micro") RMSE over the 80 outer test quarters, like the H2O analysis
 rmse_micro <- msr("regr.rmse", average = "micro"); rmse_micro$id <- "rmse"
 mae_micro  <- msr("regr.mae",  average = "micro"); mae_micro$id  <- "mae"
@@ -178,16 +243,19 @@ suppressPackageStartupMessages(library(ggplot2))
 fig_dir <- here::here("output", "figures", "mlr3")
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)
 R <- copy(res)[, learner_id := factor(learner_id, levels = rev(learner_id))]
-R[, spec := fifelse(grepl("1982-99", learner_id), "AutoML spec, chosen on 1982-99 (honest)",
-            fifelse(grepl("1982-2019", learner_id), "AutoML spec, chosen on 1982-2019 (optimistic)", "Benchmark"))]
+R[, spec := fcase(grepl("1982-99", learner_id),   "AutoML spec, chosen on 1982-99 (honest)",
+                  grepl("1982-2019", learner_id), "AutoML spec, chosen on 1982-2019 (optimistic)",
+                  grepl("tuned", learner_id),     "Tuned in mlr3 by grid search (nested, honest)",
+                  default = "Benchmark")]
 p <- ggplot(R, aes(rmse, learner_id, fill = spec)) + geom_col(width = .65) +
   geom_text(aes(label = sprintf("%.2f", rmse)), hjust = -.15, size = 3.3) +
   scale_fill_manual(values = c("AutoML spec, chosen on 1982-99 (honest)" = "#2a6fdb",
                                "AutoML spec, chosen on 1982-2019 (optimistic)" = "#9fc0f0",
+                               "Tuned in mlr3 by grid search (nested, honest)" = "#f47230",
                                Benchmark = "#9aa5b1"), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, .12))) +
   labs(x = "Outer-loop RMSE (pp, annualised), 2000Q1-2019Q4", y = NULL,
-       title = "AutoML specifications re-assessed in mlr3",
-       subtitle = "Monthly FRED-MD, expanding window, hyperparameters frozen") +
+       title = "AutoML specifications re-assessed in mlr3, and learners tuned in mlr3",
+       subtitle = "Monthly FRED-MD, expanding window. AutoML specs: hyperparameters frozen; tuned: grid search per fold") +
   theme_minimal(base_size = 11) + theme(legend.position = "bottom", legend.direction = "vertical", plot.title.position = "plot")
-ggsave(file.path(fig_dir, "rmse_mlr3.png"), p, width = 7.5, height = 4.6, dpi = 200)
+ggsave(file.path(fig_dir, "rmse_mlr3.png"), p, width = 7.5, height = 5.4, dpi = 200)
